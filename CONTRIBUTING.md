@@ -32,7 +32,7 @@ honest boundaries more than output volume.
 
 ## Local checks
 
-In the maintainer source repository:
+In the maintainer source repository (not shipped in the public skill pack):
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -44,8 +44,9 @@ For release packaging:
 python scripts/build_public_release.py --out dist
 ```
 
-Node-based audit/corpus validation scripts are optional maintainer checks; see
-the current [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the command list.
+Node-based audit/corpus validation scripts are optional maintainer checks in the
+source repository. The public skill pack does not include the full test suite,
+the market corpus, or the release-builder script.
 
 ## Pull requests
 

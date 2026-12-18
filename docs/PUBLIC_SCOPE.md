@@ -15,7 +15,7 @@ contains:
 - `examples/`: two complete self-contained HTML scene-probe examples and their
   generator sources.
 - `docs/`: installation, output contract, evaluation boundary, ethics, public
-  scope, maintenance guide, release checklist.
+  scope, and release checklist.
 - `evals/`: trigger/behavior evaluation cases, rubric, and running protocol.
 - `README.md`, `README.en.md`, `LICENSE`, `NOTICE.md`, `VERSION`,
   `CHANGELOG.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`.

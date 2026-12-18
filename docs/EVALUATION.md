@@ -20,12 +20,13 @@ It is deliberately narrower than “the skill works for all scenes”.
   - The controlled vocabulary, output schema, coverage linter, scenario
     linter, market-corpus metadata tests, and regression documentation tests
     are present in the maintainer repository.
-  - The source repository has a Python unittest suite and Node audit/corpus
-    validation commands; the CI workflow runs the maintainer checks.
-  - On 2026-12-18, `python -m unittest discover -s tests -v` passed **216
-    tests** (including public-pack contract tests). The Node audit reported
-    1,136 raw / 1,136 audited / 1,108 admitted records; the standalone
-    market-corpus test reported 32 tests passing.
+  - The maintainer source repository (not shipped in the public skill pack) has
+    a Python unittest suite and Node audit/corpus validation commands; its CI
+    workflow runs the maintainer checks.
+  - On 2026-12-18, in that source repository, `python -m unittest discover -s
+    tests -v` passed **216 tests** (including public-pack contract tests). The
+    Node audit reported 1,136 raw / 1,136 audited / 1,108 admitted records; the
+    standalone market-corpus test reported 32 tests passing.
 - **Review process**
   - Scene/fixture proposals went through an internal red-team then a separate
     arbiter pass where recorded.

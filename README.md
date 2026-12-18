@@ -89,7 +89,7 @@ Windows 下可用 `%USERPROFILE%\.agents\skills\action-root-sourcing`。如果 a
 
 - P0 动作词根扩展：**37 个选样场景 / 19 个领域 / 1,951 条源动作**；32 个已映射，**30 个经内部独立 AI 裁判接受**，2 个未通过，5 个选样未映射。
 - 30 个接受样本都是**动作层/源行映射回归样本**，不是完整 `scene_probe`，也不代表 85 场景全量或 4,169 条动作全量。
-- 受控词根、linter、JSON 结构校验和回归测试都已存在；完整测试命令见 CI。
+- 受控词根、linter、JSON 结构校验和回归测试都在维护者源仓库中；公开技能包不随附完整测试/CI。
 - **尚未验证**：真实市场/价格/供给/销量/搜索量、当地语言词、真实家庭/工人访谈、跨模型稳定性和外部人类评审。
 
 完整口径、失败与限制见 [docs/EVALUATION.md](docs/EVALUATION.md)；触发与行为评测用例/评分协议见 [evals/README.md](evals/README.md)。
@@ -121,7 +121,7 @@ Windows 下可用 `%USERPROFILE%\.agents\skills\action-root-sourcing`。如果 a
 | `scripts/` | 动作词根/覆盖/场景 linter 与报告渲染脚本 |
 | `assets/` | HTML 报告模板 |
 | `examples/` | 两个完整 HTML 场景探针及其生成源码 |
-| `docs/` | 安装、输出契约、验证边界、伦理、公开范围、开发说明 |
+| `docs/` | 安装、输出契约、验证边界、伦理、公开范围、发布检查清单 |
 | `evals/` | 触发与行为评测用例、评分规则和运行协议 |
 | `tests/` | 维护者仓库的回归测试（公开 skill 包可不含） |
 | `CHANGELOG.md`、`VERSION` | 版本与变更记录 |
