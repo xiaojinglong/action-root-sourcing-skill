@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一个马来西亚装卸工的一天 · 动作根选品场景探针</title>
+
+<style>
+:root{
+  --bg:#f6f4ee; --paper:#fff; --ink:#17201b; --muted:#5b665f; --line:#e2e5df;
+  --green:#0b6b57; --green-dark:#0b2d25; --amber:#b45309; --blue:#1d4ed8; --violet:#6d28d9;
+  --shadow:0 10px 30px rgba(16,40,32,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.68;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{background:linear-gradient(135deg,#0b2d25 0%,#0b4a3f 65%,#145f51 100%);color:#ecfdf5;padding:34px 0 28px}
+.wrap{width:min(1240px,calc(100% - 36px));margin:0 auto}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#5eead4;font-weight:700;margin-bottom:12px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.03em;margin:0 0 12px}
+.lede{font-size:15px;color:#c7e6df;max-width:850px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);color:#dcfce7;border-radius:999px;padding:5px 11px;font-size:12px}
+.chip strong{color:#5eead4}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);box-shadow:0 3px 12px rgba(0,0,0,.03)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.toolbar{display:flex;align-items:center;gap:8px;flex:1 1 300px}
+.toolbar input{flex:1 1 220px;max-width:420px;border:1px solid #cbd5d1;border-radius:9px;padding:8px 11px;
+  font:inherit;font-size:12.5px;background:#fff;color:var(--ink);outline:none}
+.toolbar input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(11,107,87,.12)}
+.toolbar button,.printbtn{border:0;border-radius:9px;padding:8px 13px;font:inherit;font-size:12px;
+  font-weight:700;cursor:pointer;background:var(--green);color:#fff}
+.toolbar button:hover,.printbtn:hover{background:#095c4b}
+.navlinks{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
+.navlinks a{color:var(--muted);font-weight:600}
+.navlinks a:hover{color:var(--green)}
+main.wrap{padding-bottom:60px}
+section{scroll-margin-top:86px;margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:10px;padding-bottom:9px;border-bottom:2px solid var(--ink);margin:0 0 14px}
+.sec-head .no{font-size:11px;letter-spacing:.08em;color:var(--green);font-weight:800;border:1px solid var(--green);
+  border-radius:4px;padding:1px 6px}
+.sec-head h2{font-size:20px;margin:0;letter-spacing:-.02em}
+.sec-head .sub{font-size:12px;color:var(--muted);margin-left:auto}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.note{background:#fffaf0;border:1px solid #f3dfb4;border-left:4px solid var(--amber);border-radius:9px;
+  padding:12px 15px;font-size:13px;margin:14px 0}
+.note.blue{background:#eff6ff;border-color:#bfdbfe;border-left-color:var(--blue)}
+.note.green{background:#ecfdf3;border-color:#bbf7d0;border-left-color:var(--green)}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:14px 15px;box-shadow:var(--shadow)}
+.stat .n{font-size:24px;font-weight:800;color:var(--green-dark);line-height:1.1}
+.stat .l{font-size:11.5px;color:var(--muted);margin-top:5px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin:12px 0;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:12.3px;min-width:760px}
+th{background:#123c33;color:#fff;text-align:left;padding:9px 10px;font-size:11px;font-weight:700;
+  white-space:nowrap;border-right:1px solid rgba(255,255,255,.1)}
+th:last-child{border-right:0}
+th.hl{background:#8a3f08}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:#34413a}
+tr:nth-child(even) td{background:#fcfcfb}
+tbody tr:hover td{background:#f0fbf7}
+td b{color:var(--ink)}
+.id{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;color:var(--green-dark);white-space:nowrap}
+.phase{font-weight:700;color:var(--green);white-space:nowrap}
+.small{font-size:11.2px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:700;line-height:1.5;white-space:nowrap}
+.tag-physical{background:#fff7ed;color:#9a3412}
+.tag-software{background:#eff6ff;color:#1d4ed8}
+.tag-process{background:#f5f3ff;color:#6d28d9}
+.tag-service{background:#ecfdf5;color:#047857}
+.tag-unknown{background:#f3f4f6;color:#4b5563}
+.tag-new{background:#fef3c7;color:#92400e}
+.path{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;color:#8a9690}
+.kw{font-size:13.5px;font-weight:800;color:#7c2d12}
+.rootnote{font-size:11px;color:var(--muted)}
+.details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 15px;margin:12px 0;box-shadow:var(--shadow)}
+.details summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--green-dark)}
+.details .inside{padding-top:8px}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 0;color:var(--muted);font-size:11.5px}
+.hidden{display:none !important}
+@media (max-width:700px){
+  .sec-head{align-items:flex-start;flex-wrap:wrap}
+  .sec-head .sub{margin-left:0;width:100%}
+  .topbar .wrap{align-items:flex-start}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toolbar,.printbtn,.navlinks{display:none !important}
+  .hero{padding:16px 0;color:#000;background:#fff;border-bottom:2px solid #000}
+  .hero h1,.hero .lede,.hero .kicker{color:#000}
+  .chip{border-color:#bbb;color:#000;background:#fff}
+  .wrap{width:auto;margin:0 12mm}
+  .card,.stat,.table-wrap,.details{box-shadow:none;break-inside:avoid}
+  .table-wrap{overflow:visible}
+  table{min-width:0;font-size:9pt}
+  th{background:#eee !important;color:#000 !important}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">action-root sourcing · scene probe</div>
+    <h1>一个马来西亚装卸工的一天</h1>
+    <p class="lede">这是一个角色/工作日模拟场景探针：先拆场景、分支和完整动作表，再绑定动作词根，并为每个词根补一个最相关的选品产品词（主候选）。不是对真实工人的观察，也不是市场验证。</p>
+    <div class="chips">
+      <span class="chip"><strong>国家</strong> 马来西亚（地点条件，未做国民性推断）</span>
+      <span class="chip"><strong>分支</strong> 3 个</span>
+      <span class="chip"><strong>动作</strong> 33 条</span>
+      <span class="chip"><strong>标准根</strong> 30</span>
+      <span class="chip"><strong>主候选</strong> 30/30 个根都有</span>
+      <span class="chip"><strong>类型</strong> 23 实物 / 1 软件 / 6 流程表单</span>
+    </div>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="toolbar">
+      <input id="filter" type="search" placeholder="搜索动作、词根或产品词…">
+      <button type="button" onclick="window.print()">打印 / 存 PDF</button>
+    </div>
+    <nav class="navlinks" aria-label="页面目录">
+      <a href="#scene">场景卡</a><a href="#branches">分支</a><a href="#subscenes">子场景</a>
+      <a href="#actions">动作长表</a><a href="#roots">词根×产品词</a><a href="#products">物理候选</a>
+      <a href="#discards">丢弃</a><a href="#evidence">证据</a><a href="#review">自审</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid">
+    <div class="stat"><div class="n">3</div><div class="l">互斥工作分支：港口 / 仓库 / 袋装散货</div></div>
+    <div class="stat"><div class="n">33</div><div class="l">动作长表有效行（7 个子场景）</div></div>
+    <div class="stat"><div class="n">30</div><div class="l">标准动作根（每个都有 1 个主候选产品词）</div></div>
+    <div class="stat"><div class="n">23 / 1 / 6</div><div class="l">主候选类型：实物 / 软件 / 流程表单</div></div>
+  </div>
+
+  <div class="note">
+    <p><b>本次新增：</b>词根表最后一列已为 <b>每一个</b> 动作词根补上“最相关选品产品词（主候选）”，共 <b>30/30</b> 个根。物理候选仍属于候选概念词，不是已验证商品；检查/记录/交接类根优先给表单、软件或流程候选，不强行造实物商品。</p>
+    <p>所有详细工作日动作均为 <span class="tag tag-service">模拟</span>；用户题面只有“马来西亚”“装卸工”“一天”。来源只提供岗位/港口服务线索，不证明某一位真实工人的实际工作。</p>
+  </div>
+
+  <section id="scene">
+    <div class="sec-head"><span class="no">01</span><h2>场景卡</h2><span class="sub">地点、角色、硬事实与未知</span></div>
+    <div class="table-wrap"><table style="min-width:680px"><tbody><tr><th style="width:170px;background:#f2f5f1;color:var(--green-dark);border-right:1px solid var(--line)">scene_type</th><td>人/角色 × 场所/系统 × 物（货物）</td></tr><tr><th style="width:170px;background:#f2f5f1;color:var(--green-dark);border-right:1px solid var(--line)">title</th><td>一个在马来西亚货物装卸现场工作的装卸工，从上工到下工的一天</td></tr><tr><th style="width:170px;background:#f2f5f1;color:var(--green-dark);border-right:1px solid var(--line)">country/context</th><td>马来西亚；具体城市/州/港口/仓库未指定；语言、族群、宗教、国籍、雇佣身份未知，不作推断</td></tr><tr><th style="width:170px;background:#f2f5f1;color:var(--green-dark);border-right:1px solid var(--line)">actors</th><td>装卸工（主体）；班组长/主管；叉车或吊机司机；卡车司机；理货/仓库文员；维修/安全人员（按分支）</td></tr><tr><th style="width:170px;background:#f2f5f1;color:var(--green-dark);border-right:1px solid var(--line)">object/event</th><td>纸箱、托盘、袋装货、集装箱等货物；工单/货单、封条、标签、交接记录</td></tr><tr><th style="width:170px;background:#f2f5f1;color:var(--green-dark);border-right:1px solid var(--line)">place/time</th><td>港口集装箱码头、仓库月台或袋装货棚；白班假设；实际班次与休息制度未知</td></tr><tr><th style="width:170px;background:#f2f5f1;color:var(--green-dark);border-right:1px solid var(--line)">goal/trigger</th><td>按工单安全完成装/卸、核对、固定和交接；由车辆/箱/货到达触发</td></tr><tr><th style="width:170px;background:#f2f5f1;color:var(--green-dark);border-right:1px solid var(--line)">hard_facts</th><td>题面信息：马来西亚、装卸工、一天</td></tr><tr><th style="width:170px;background:#f2f5f1;color:var(--green-dark);border-right:1px solid var(--line)">assumptions</th><td>有工单、货物和基本工具；存在班组长或同事；可能是常规工作日；高温/下雨作为条件，不当作必然天气</td></tr><tr><th style="width:170px;background:#f2f5f1;color:var(--green-dark);border-right:1px solid var(--line)">unknowns</th><td>具体港/仓、货物类型/重量、雇佣形式、工时/休息/祈祷安排、语言、工资、机械与授权、PPE、人工搬运限制、当地法规</td></tr><tr><th style="width:170px;background:#f2f5f1;color:var(--green-dark);border-right:1px solid var(--line)">evidence</th><td>题面（prompt）＋ PKA/DOSH 来源线索（source）＋ 工作日细节（simulated）＋ 条件与实体（inferred）；不是观察</td></tr></tbody></table></div>
+    <div class="note blue"><p><b>国家语境边界：</b>马来西亚内部在港口、仓库、州属、语言、族群、宗教和雇佣身份等方面存在差异。这里只把“马来西亚”当作地点条件，不把“马来西亚人”当作一种行为模式。高温、下雨、语言不清、具体法律或薪资条件均未核实，仅列入待核实项。</p></div>
+  </section>
+
+  <section id="branches">
+    <div class="sec-head"><span class="no">02</span><h2>分支表</h2><span class="sub">只保留会改变动作/目标/资源的分支</span></div>
+    <div class="note blue"><p>B1/B2/B3 是互斥的主要工作场景；+雨、+热、语言/指令不清是条件叠加，不是独立国籍或人格分支。跨分支合计只能当作候选并集。</p></div>
+    <div class="table-wrap"><table><thead><tr><th class="">分支</th><th class="">名称</th><th class="">触发/条件</th><th class="">改变的动作/目标/资源</th><th class="">A / R / P</th><th class="">未知</th></tr></thead><tbody><tr><td class="id">B1</td><td><b>港口集装箱/码头</b></td><td>被分配到集装箱装箱/拆箱、码头或船上绑扎任务</td><td>增加绑扎/解绑、安装扭锁、向吊机发信号、码头/船上作业；核对封条与箱号</td><td>A：装卸工/码头工、绑扎工、吊机司机、主管；R：码头/船上、绑扎杆、扭锁、PPE；P：固定箱/货，保障船舶作业</td><td>具体港口、岗位授权、绑扎培训、雇主、作业区规则</td></tr><tr><td class="id">B2</td><td><b>仓库/卡车月台</b></td><td>卡车或托盘货到达；需要入库、出库、装车或分拣</td><td>增加叉车/托盘车移动、扫码/贴标、按目的地分拣、暂存、缠绕膜、卡车装卸；不需要船上绑扎</td><td>A：仓库装卸工、叉车司机、卡车司机、理货/文员；R：月台、托盘、液压托盘车/叉车、扫码器、货单；P：准确收货/发货</td><td>仓库位置、自动化程度、信息系统的实际使用、叉车授权</td></tr><tr><td class="id">B3</td><td><b>袋装/散货棚</b></td><td>袋装或散货需要人工搬运、堆垛；可能是麻袋/纸袋，货物种类未定</td><td>增加人工搬运袋货、堆垛、防尘、雨天篷布覆盖、绳绑固定；重量和粉尘危害待核实</td><td>A：装卸工/班组、卡车司机、理货员；R：袋装货、吊钩/吊带、篷布、口罩、货棚；P：搬运、堆垛、防止雨淋和散落</td><td>货物类型/重量、粉尘、人工搬运限制、健康安全要求</td></tr></tbody></table></div>
+  </section>
+
+  <section id="subscenes">
+    <div class="sec-head"><span class="no">03</span><h2>子场景</h2><span class="sub">进入、主步骤、退出</span></div>
+    <div class="table-wrap"><table><thead><tr><th class="">子场景</th><th class="">名称</th><th class="">角色/地点/环境</th><th class="">行为集合</th><th class="">进入/退出与未知</th></tr></thead><tbody><tr><td class="id">S1</td><td><b>到岗与班前</b></td><td>门岗、更衣区、班前会、作业区</td><td>打卡、换穿 PPE、安全交底、核对工单、检查工具、询问不清指令</td><td>从入场到进入作业区准备开工；班次与班前会形式未知</td></tr><tr><td class="id">S2</td><td><b>接收与核对</b></td><td>车辆/集装箱/货堆旁</td><td>核对封条、拆封条、开门、查货、清点、暂存、分拣</td><td>从货/车到达开始，到收货或暂存完成；是否需要拍照未指定</td></tr><tr><td class="id">S3</td><td><b>装卸搬运</b></td><td>月台、堆场、仓库或货物旁</td><td>卸货、装货、人工搬运、托盘车/叉车移动、码放、缠膜、贴标</td><td>从装卸指令开始，到货物装载/卸载/转运完成；授权机械操作条件未知</td></tr><tr><td class="id">S4</td><td><b>固定、防护与复核</b></td><td>装卸现场、集装箱旁、露天货棚</td><td>发信号、安装扭锁、绑扎/解绑、盖篷布、固定篷布、清理湿滑地面</td><td>从装/卸完成到固定和防护完成；只在相应分支触发</td></tr><tr><td class="id">S5</td><td><b>等待/休息</b></td><td>安全区、休息区或门岗旁</td><td>等车辆/吊机/雨停、休息、补水</td><td>条件性；纯等待和补水不进入根表；实际休息安排未知</td></tr><tr><td class="id">S6</td><td><b>异常处理</b></td><td>发现破损、短少、受潮、泄漏或需要隔离时</td><td>通知主管、隔离异常货物/区域、设置警示</td><td>异常触发；结束条件为恢复安全或移交；是否上报主管/客户未知</td></tr><tr><td class="id">S7</td><td><b>收尾与交接</b></td><td>工具房、月台、班次交接点</td><td>清点工具和剩余货物、交接给下一班/主管、离场签退</td><td>从收工到责任交接完成；实际交接单/签字方式未知</td></tr></tbody></table></div>
+  </section>
+
+  <section id="actions">
+    <div class="sec-head"><span class="no">04</span><h2>完整动作长表</h2><span class="sub">全部行为均为模拟；A03/A29 为无根上下文</span></div>
+    <div class="note blue"><p>“全”=B1/B2/B3 共用；B1/B2/B3 为互斥工作分支。动作表保留感知/等待/姿态等上下文，但在词根层过滤。工具名（托盘车、叉车、绑扎杆、扭锁、篷布等）只作为形态或线索。</p></div>
+    <div class="table-wrap"><table><thead><tr><th class="">ID</th><th class="">阶段 · 分支/条件</th><th class="">角色</th><th class="">动作（动词 + 对象）</th><th class="">现用办法 / 约束</th><th class="">可观察结果</th><th class="">来源根</th><th class="">证据</th></tr></thead><tbody><tr id="A01"><td class="id">A01</td><td><span class="phase">S1</span> · 全</td><td>装卸工</td><td><b>入场打卡、离场签退</b></td><td>门岗登记或考勤系统；同一天两次</td><td>出勤记录可核对</td><td><a href="#root-R01">R01</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A02"><td class="id">A02</td><td><span class="phase">S1</span> · 全</td><td>装卸工</td><td><b>换穿安全鞋、反光背心，按现场要求戴安全帽和手套</b></td><td>场地 PPE 规则未知</td><td>穿戴符合现场要求</td><td><a href="#root-R02">R02</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A03"><td class="id">A03</td><td><span class="phase">S1</span> · 全</td><td>装卸工</td><td><b>参加班前安全交底</b></td><td>口头或现场语言</td><td>知道当班风险点</td><td>—</td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A04"><td class="id">A04</td><td><span class="phase">S1</span> · 全</td><td>装卸工</td><td><b>核对工单、车牌/箱号、货单</b></td><td>纸面、手机/系统知识未知</td><td>任务对象与单证一致</td><td><a href="#root-R03">R03</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A05"><td class="id">A05</td><td><span class="phase">S1</span> · 全</td><td>装卸工</td><td><b>检查吊具、绑扎杆/带、液压车/叉车</b></td><td>工属具状态与授权未知</td><td>缺陷在开工前发现</td><td><a href="#root-R04">R04</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A06"><td class="id">A06</td><td><span class="phase">S1</span> · 全·指令/语言不清</td><td>装卸工</td><td><b>询问主管或同事确认装货顺序或标签</b></td><td>语言未知；需确认而非猜测</td><td>指令得到确认</td><td><a href="#root-R05">R05</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A07"><td class="id">A07</td><td><span class="phase">S2</span> · B1/B2</td><td>装卸工</td><td><b>核对封条号</b></td><td>对照单证；封条号不清时先问</td><td>封条号一致</td><td><a href="#root-R06">R06</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A08"><td class="id">A08</td><td><span class="phase">S2</span> · B1/B2</td><td>装卸工</td><td><b>拆除封条</b></td><td>剪断/拉断；按现场程序</td><td>封条已移除</td><td><a href="#root-R07">R07</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A09"><td class="id">A09</td><td><span class="phase">S2</span> · B1/B2</td><td>装卸工</td><td><b>打开车厢门/集装箱门</b></td><td>先确认门内安全</td><td>门打开且周围安全</td><td><a href="#root-R08">R08</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A10"><td class="id">A10</td><td><span class="phase">S2</span> · 全</td><td>装卸工</td><td><b>检查货物破损、受潮、泄漏</b></td><td>目视/手感/温度；判定标准未知</td><td>异常被发现或被记录</td><td><a href="#root-R09">R09</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A11"><td class="id">A11</td><td><span class="phase">S2</span> · 全</td><td>装卸工</td><td><b>清点件数和托盘数</b></td><td>按货单/实际计数</td><td>数量一致或差异被记录</td><td><a href="#root-R10">R10</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A12"><td class="id">A12</td><td><span class="phase">S2</span> · 全·异常</td><td>装卸工</td><td><b>记录破损、短少、受潮等异常</b></td><td>纸面/系统未知</td><td>异常有记录</td><td><a href="#root-R11">R11</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A13"><td class="id">A13</td><td><span class="phase">S2</span> · B2/B3</td><td>装卸工</td><td><b>按目的地/批次分拣货物</b></td><td>标签、库位或路线未知</td><td>货物分组正确</td><td><a href="#root-R12">R12</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A14"><td class="id">A14</td><td><span class="phase">S2</span> · 全</td><td>装卸工</td><td><b>把货物暂存到指定区</b></td><td>地面/托盘/暂存区</td><td>不阻塞通道并便于复核</td><td><a href="#root-R13">R13</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A15"><td class="id">A15</td><td><span class="phase">S3</span> · 全</td><td>装卸工</td><td><b>从车/柜内卸下纸箱、托盘或袋货</b></td><td>人工、托盘车或叉车；具体方法按分支</td><td>货物离开车/柜</td><td><a href="#root-R14">R14</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A16"><td class="id">A16</td><td><span class="phase">S3</span> · 全</td><td>装卸工</td><td><b>把纸箱、托盘或袋货装上卡车</b></td><td>按目的地/载荷顺序</td><td>卡车上货完成</td><td><a href="#root-R15">R15</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A17"><td class="id">A17</td><td><span class="phase">S3</span> · B2/B3</td><td>装卸工</td><td><b>人工搬运袋装货到垛位</b></td><td>重量/距离未知；可能需团队配合</td><td>袋货到达垛位</td><td><a href="#root-R16">R16</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A18"><td class="id">A18</td><td><span class="phase">S3</span> · B2</td><td>装卸工或叉车司机（须授权）</td><td><b>用液压托盘车或叉车移动托盘货</b></td><td>通道、视线、载重、行人分隔</td><td>托盘货到达指定位置</td><td><a href="#root-R17">R17</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A19"><td class="id">A19</td><td><span class="phase">S3</span> · B2/B3</td><td>装卸工</td><td><b>码放纸箱、袋货或托盘</b></td><td>稳定性、限高未知；非堆高设备操作</td><td>堆垛稳定</td><td><a href="#root-R18">R18</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A20"><td class="id">A20</td><td><span class="phase">S3</span> · B2</td><td>装卸工</td><td><b>用缠绕膜包裹托盘</b></td><td>膜、托盘、张紧度未知</td><td>托盘货固定为整体</td><td><a href="#root-R19">R19</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A21"><td class="id">A21</td><td><span class="phase">S3</span> · B2/B3</td><td>装卸工</td><td><b>给货物贴标签</b></td><td>标签内容来自货单</td><td>标签可读、位置一致</td><td><a href="#root-R20">R20</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A22"><td class="id">A22</td><td><span class="phase">S3</span> · B1/B2</td><td>装卸工（须信号培训）</td><td><b>示意叉车或吊机司机升降、移车</b></td><td>手势/对讲机；信号规程未知</td><td>司机正确移动</td><td><a href="#root-R21">R21</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A23"><td class="id">A23</td><td><span class="phase">S4</span> · B1</td><td>装卸工或绑扎工（须授权）</td><td><b>安装并锁紧集装箱扭锁</b></td><td>位置、锁止到位</td><td>集装箱被锁止</td><td><a href="#root-R22">R22</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A24"><td class="id">A24</td><td><span class="phase">S4</span> · B1</td><td>装卸工或绑扎工（须授权）</td><td><b>用绑扎杆/绑扎带固定集装箱</b></td><td>绑扎点、张紧、工具状态</td><td>集装箱绑扎完成</td><td><a href="#root-R22">R22</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A25"><td class="id">A25</td><td><span class="phase">S4</span> · B1</td><td>装卸工或绑扎工（须授权）</td><td><b>拆除绑扎杆/绑扎带</b></td><td>解绑顺序；防止突然松脱</td><td>绑扎件被安全移除</td><td><a href="#root-R23">R23</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A26"><td class="id">A26</td><td><span class="phase">S4</span> · B3·雨</td><td>装卸工</td><td><b>用篷布覆盖袋装货</b></td><td>篷布尺寸、覆盖范围</td><td>货物不被雨淋</td><td><a href="#root-R24">R24</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A27"><td class="id">A27</td><td><span class="phase">S4</span> · B3·雨</td><td>装卸工</td><td><b>用绳索固定篷布</b></td><td>绑扎点、防风</td><td>篷布不飘起</td><td><a href="#root-R25">R25</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A28"><td class="id">A28</td><td><span class="phase">S4</span> · 全·雨/撒落</td><td>装卸工</td><td><b>清理或擦干月台积水、撒落物</b></td><td>拖把、扫帚、吸水材料</td><td>地面可安全通行</td><td><a href="#root-R26">R26</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A29"><td class="id">A29</td><td><span class="phase">S5</span> · 全·等待/热/雨</td><td>装卸工</td><td><b>等车辆/吊机或雨停；休息、补水</b></td><td>休息区未知；补水是生理行为</td><td>能恢复安全作业</td><td>—</td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A30"><td class="id">A30</td><td><span class="phase">S6</span> · 全·异常</td><td>装卸工</td><td><b>发现异常后通知主管或班长</b></td><td>对讲机/口头；报告范围未知</td><td>主管知道异常</td><td><a href="#root-R27">R27</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A31"><td class="id">A31</td><td><span class="phase">S6</span> · 全·异常</td><td>装卸工</td><td><b>将异常货物或泄漏区隔离并设置警示</b></td><td>隔离带/警示锥/围挡未知</td><td>他人不会靠近</td><td><a href="#root-R28">R28</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A32"><td class="id">A32</td><td><span class="phase">S7</span> · 全</td><td>装卸工</td><td><b>交班前清点工具和剩余货物</b></td><td>工具清单/货单</td><td>工具和货物不遗留</td><td><a href="#root-R29">R29</a></td><td><span class="tag tag-service">模拟</span></td></tr><tr id="A33"><td class="id">A33</td><td><span class="phase">S7</span> · 全</td><td>装卸工</td><td><b>向下一班或主管交接工具、货物和未完成事项</b></td><td>交接单/口头；签字方式未知</td><td>责任交接清楚</td><td><a href="#root-R30">R30</a></td><td><span class="tag tag-service">模拟</span></td></tr></tbody></table></div>
+  </section>
+
+  <section id="roots">
+    <div class="sec-head"><span class="no">05</span><h2>动作词根表</h2><span class="sub">新增：每个根的最相关选品产品词</span></div>
+    <div class="note"><p>每个词根都绑定实体、来源动作、分支和路径；最后一列为本次新增的 <b>“最相关选品产品词（主候选）”</b>。路径按主候选类型标注。共 30 根、30/30 个主候选。备选只表示同根的其他形态方向，不是已验证商品。</p></div>
+    <div class="table-wrap"><table><thead><tr><th class="">编号</th><th class="">标准根（中文）</th><th class="">绑定实体</th><th class="">实体来源</th><th class="">来源动作</th><th class="">分支/条件</th><th class="">路径</th><th class="hl">最相关选品产品词（主候选）</th><th class="">备选/备注</th></tr></thead><tbody><tr id="root-R01"><td class="id">R01</td><td><b>record</b><div class="small">记录、登记</div></td><td>出勤记录</td><td>inferred</td><td><a href="#A01">A01</a></td><td>全</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">考勤打卡机</td><td>备选：考勤系统/门禁考勤机</td></tr><tr id="root-R02"><td class="id">R02</td><td><b>wear</b><div class="small">穿戴、穿</div></td><td>PPE（安全鞋、背心、帽、手套）</td><td>inferred</td><td><a href="#A02">A02</a></td><td>全</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">防滑安全鞋</td><td>备选：反光背心、安全帽、劳保手套</td></tr><tr id="root-R03"><td class="id">R03</td><td><b>check</b><div class="small">核对、检查</div></td><td>工作指令</td><td>inferred</td><td><a href="#A04">A04</a></td><td>全</td><td><span class="tag tag-software">软件</span> <span class="path">software</span></td><td class="kw">电子工单核对系统</td><td>备选：工单核对板</td></tr><tr id="root-R04"><td class="id">R04</td><td><b>check</b><div class="small">核对、检查</div></td><td>吊装工属具</td><td>inferred</td><td><a href="#A05">A05</a></td><td>全</td><td><span class="tag tag-process">流程/表单</span> <span class="path">process</span></td><td class="kw">吊具点检表</td><td>备选：吊具点检APP</td></tr><tr id="root-R05"><td class="id">R05</td><td><b>inquire</b> <span class="tag tag-new">new_root 待审</span><div class="small">询问、问清</div></td><td>装货指令</td><td>inferred</td><td><a href="#A06">A06</a></td><td>全·语言/指令不清</td><td><span class="tag tag-process">流程/表单</span> <span class="path">process</span></td><td class="kw">多语言作业指令卡</td><td>new_root 待审；备选：便携翻译机</td></tr><tr id="root-R06"><td class="id">R06</td><td><b>check</b><div class="small">核对、检查</div></td><td>封条</td><td>inferred</td><td><a href="#A07">A07</a></td><td>B1/B2</td><td><span class="tag tag-process">流程/表单</span> <span class="path">process</span></td><td class="kw">封条检查记录表</td><td>备选：封条号核对清单</td></tr><tr id="root-R07"><td class="id">R07</td><td><b>remove</b><div class="small">移除、拆下</div></td><td>封条</td><td>inferred</td><td><a href="#A08">A08</a></td><td>B1/B2</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">集装箱封条剪</td><td>工具形态</td></tr><tr id="root-R08"><td class="id">R08</td><td><b>open</b><div class="small">打开、开启</div></td><td>车厢门/集装箱门</td><td>inferred</td><td><a href="#A09">A09</a></td><td>B1/B2</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">集装箱门锁杆</td><td>配件形态</td></tr><tr id="root-R09"><td class="id">R09</td><td><b>check</b><div class="small">核对、检查</div></td><td>货物</td><td>inferred</td><td><a href="#A10">A10</a></td><td>全</td><td><span class="tag tag-process">流程/表单</span> <span class="path">process</span></td><td class="kw">货损验货记录表</td><td>备选：拍照记录APP</td></tr><tr id="root-R10"><td class="id">R10</td><td><b>count</b><div class="small">清点、计数</div></td><td>货物</td><td>inferred</td><td><a href="#A11">A11</a></td><td>全</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">手持计数器</td><td>备选：盘点APP</td></tr><tr id="root-R11"><td class="id">R11</td><td><b>record</b><div class="small">记录、登记</div></td><td>货物异常</td><td>inferred</td><td><a href="#A12">A12</a></td><td>全·异常</td><td><span class="tag tag-process">流程/表单</span> <span class="path">process</span></td><td class="kw">异常记录表</td><td>备选：语音记录笔</td></tr><tr id="root-R12"><td class="id">R12</td><td><b>sort</b><div class="small">分拣、分类</div></td><td>货物</td><td>inferred</td><td><a href="#A13">A13</a></td><td>B2/B3</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">分拣笼</td><td>备选：分拣架/标签</td></tr><tr id="root-R13"><td class="id">R13</td><td><b>place</b><div class="small">放置、放下</div></td><td>货物</td><td>inferred</td><td><a href="#A14">A14</a></td><td>全</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">仓储货架</td><td>备选：地台板/防潮垫板</td></tr><tr id="root-R14"><td class="id">R14</td><td><b>unload</b><div class="small">卸下、卸载</div></td><td>货物</td><td>inferred</td><td><a href="#A15">A15</a></td><td>全</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">集装箱登车桥</td><td>备选：卸货平台</td></tr><tr id="root-R15"><td class="id">R15</td><td><b>load</b><div class="small">装载、装上</div></td><td>货物</td><td>inferred</td><td><a href="#A16">A16</a></td><td>全</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">货车装车踏板</td><td>备选：装车登车桥</td></tr><tr id="root-R16"><td class="id">R16</td><td><b>carry</b><div class="small">搬运、携带</div></td><td>货物</td><td>inferred</td><td><a href="#A17">A17</a></td><td>B2/B3</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">搬运护腰带</td><td>备选：省力搬运带</td></tr><tr id="root-R17"><td class="id">R17</td><td><b>transport</b><div class="small">运输、转运</div></td><td>货物</td><td>inferred</td><td><a href="#A18">A18</a></td><td>B2</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">手动液压托盘车</td><td>备选：仓储叉车</td></tr><tr id="root-R18"><td class="id">R18</td><td><b>stack</b><div class="small">码放、堆叠</div></td><td>货物</td><td>inferred</td><td><a href="#A19">A19</a></td><td>B2/B3</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">码垛托盘</td><td>备选：堆垛架</td></tr><tr id="root-R19"><td class="id">R19</td><td><b>wrap</b><div class="small">包裹、缠膜</div></td><td>托盘货</td><td>inferred</td><td><a href="#A20">A20</a></td><td>B2</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">缠绕膜</td><td></td></tr><tr id="root-R20"><td class="id">R20</td><td><b>label</b><div class="small">贴标、标注</div></td><td>货物</td><td>inferred</td><td><a href="#A21">A21</a></td><td>B2/B3</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">货件标签</td><td></td></tr><tr id="root-R21"><td class="id">R21</td><td><b>signal</b><div class="small">示意、发信号</div></td><td>吊装指令</td><td>inferred</td><td><a href="#A22">A22</a></td><td>B1/B2</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">吊装指挥信号旗</td><td>备选：对讲机</td></tr><tr id="root-R22"><td class="id">R22</td><td><b>secure</b><div class="small">固定、锁紧、绑扎</div></td><td>集装箱</td><td>inferred</td><td><a href="#A23">A23</a>, <a href="#A24">A24</a></td><td>B1</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">集装箱扭锁</td><td>备选：绑扎杆/绑扎带</td></tr><tr id="root-R23"><td class="id">R23</td><td><b>remove</b><div class="small">移除、解绑</div></td><td>绑扎件</td><td>inferred</td><td><a href="#A25">A25</a></td><td>B1</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">绑扎件拆卸工具</td><td>备选：扭锁解锁杆</td></tr><tr id="root-R24"><td class="id">R24</td><td><b>protect</b><div class="small">防护、覆盖</div></td><td>货物</td><td>inferred</td><td><a href="#A26">A26</a></td><td>B3·雨</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">防雨篷布</td><td></td></tr><tr id="root-R25"><td class="id">R25</td><td><b>secure</b><div class="small">固定、绑紧</div></td><td>篷布</td><td>inferred</td><td><a href="#A27">A27</a></td><td>B3·雨</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">篷布绑绳</td><td></td></tr><tr id="root-R26"><td class="id">R26</td><td><b>clean</b><div class="small">清洁、擦干</div></td><td>月台/地面</td><td>inferred</td><td><a href="#A28">A28</a></td><td>全·雨/撒落</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">吸水拖把</td><td></td></tr><tr id="root-R27"><td class="id">R27</td><td><b>notify</b><div class="small">通知、告知</div></td><td>主管/班长</td><td>inferred</td><td><a href="#A30">A30</a></td><td>全·异常</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">现场对讲机</td><td></td></tr><tr id="root-R28"><td class="id">R28</td><td><b>isolate</b><div class="small">隔离、分隔</div></td><td>异常区域/货物</td><td>inferred</td><td><a href="#A31">A31</a></td><td>全·异常</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">隔离警示锥</td><td>备选：隔离带</td></tr><tr id="root-R29"><td class="id">R29</td><td><b>count</b><div class="small">清点、计数</div></td><td>工具/剩余货物</td><td>inferred</td><td><a href="#A32">A32</a></td><td>全</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td><td class="kw">工具点检盘</td><td>备选：工具清点柜</td></tr><tr id="root-R30"><td class="id">R30</td><td><b>handover</b><div class="small">交接、移交</div></td><td>工具/货物/未完成事项</td><td>inferred</td><td><a href="#A33">A33</a></td><td>全</td><td><span class="tag tag-process">流程/表单</span> <span class="path">process</span></td><td class="kw">交接检查表</td><td>备选：交接APP</td></tr></tbody></table></div>
+  </section>
+
+  <section id="products">
+    <div class="sec-head"><span class="no">06</span><h2>物理产品候选扩展</h2><span class="sub">多形态/分支视图</span></div>
+    <p class="small">以下为物理候选的扩展视图；主候选见上一个词根表。它们都来自模拟动作或来源线索，不能再当作供应商报价、库存或本地搜索词。</p>
+    <div class="table-wrap"><table><thead><tr><th class="">编号</th><th class="">候选产品词</th><th class="">词根</th><th class="">实体</th><th class="">形态/用途</th><th class="">来源动作</th><th class="">分支/条件</th><th class="">路径</th></tr></thead><tbody><tr><td class="id">P01</td><td><b>防滑安全鞋</b></td><td><a href="#root-R02">R02</a></td><td>PPE</td><td>安全鞋</td><td><a href="#A02">A02</a></td><td>全</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P02</td><td><b>反光背心</b></td><td><a href="#root-R02">R02</a></td><td>PPE</td><td>高可视背心</td><td><a href="#A02">A02</a></td><td>全</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P03</td><td><b>安全帽</b></td><td><a href="#root-R02">R02</a></td><td>PPE</td><td>头部防护</td><td><a href="#A02">A02</a></td><td>全</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P04</td><td><b>劳保手套</b></td><td><a href="#root-R02">R02</a></td><td>PPE</td><td>手部防护</td><td><a href="#A02">A02</a></td><td>全</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P05</td><td><b>集装箱封条剪</b></td><td><a href="#root-R07">R07</a></td><td>封条</td><td>剪断/拆除工具</td><td><a href="#A08">A08</a></td><td>B1/B2</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P06</td><td><b>集装箱扭锁</b></td><td><a href="#root-R22">R22</a></td><td>集装箱</td><td>锁止件</td><td><a href="#A23">A23</a></td><td>B1</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P07</td><td><b>集装箱绑扎杆</b></td><td><a href="#root-R22">R22</a></td><td>集装箱</td><td>绑扎工具</td><td><a href="#A24">A24</a></td><td>B1</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P08</td><td><b>集装箱绑扎带</b></td><td><a href="#root-R22">R22</a></td><td>集装箱</td><td>绑扎/张紧</td><td><a href="#A24">A24</a></td><td>B1</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P09</td><td><b>防雨篷布</b></td><td><a href="#root-R24">R24</a></td><td>货物</td><td>覆盖防雨</td><td><a href="#A26">A26</a></td><td>B3·雨</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P10</td><td><b>篷布绑绳</b></td><td><a href="#root-R25">R25</a></td><td>篷布</td><td>绑紧固定</td><td><a href="#A27">A27</a></td><td>B3·雨</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P11</td><td><b>手动液压托盘车</b></td><td><a href="#root-R17">R17</a></td><td>货物</td><td>短距托盘搬运</td><td><a href="#A18">A18</a></td><td>B2</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P12</td><td><b>仓储叉车</b></td><td><a href="#root-R17">R17</a></td><td>货物</td><td>托盘货移动；须持证/授权</td><td><a href="#A18">A18</a></td><td>B2</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P13</td><td><b>码垛托盘</b></td><td><a href="#root-R18">R18</a></td><td>货物</td><td>承载与堆码</td><td><a href="#A19">A19</a></td><td>B2/B3</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P14</td><td><b>缠绕膜</b></td><td><a href="#root-R19">R19</a></td><td>托盘货</td><td>裹紧托盘</td><td><a href="#A20">A20</a></td><td>B2</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P15</td><td><b>货件标签</b></td><td><a href="#root-R20">R20</a></td><td>货物</td><td>标识/核对</td><td><a href="#A21">A21</a></td><td>B2/B3</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P16</td><td><b>吸水拖把</b></td><td><a href="#root-R26">R26</a></td><td>月台/地面</td><td>清理水渍/撒落</td><td><a href="#A28">A28</a></td><td>全·雨/撒落</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr><tr><td class="id">P17</td><td><b>隔离警示锥</b></td><td><a href="#root-R28">R28</a></td><td>异常区域/货物</td><td>隔离与警示</td><td><a href="#A31">A31</a></td><td>全·异常</td><td><span class="tag tag-physical">实物</span> <span class="path">physical</span></td></tr></tbody></table></div>
+  </section>
+
+  <section id="discards">
+    <div class="sec-head"><span class="no">07</span><h2>丢弃清单</h2><span class="sub">不把感知、等待和工具名当根</span></div>
+    <div class="table-wrap"><table><thead><tr><th class="">原描述/行为</th><th class="">丢弃原因</th><th class="">仍保留在哪里</th></tr></thead><tbody><tr><td>听班前安全交底、听指令</td><td>接收信息/被动收听，不是主动操作根</td><td>A03 与 S1 上下文</td></tr><tr><td>等车、等吊机、等雨停、休息、喝水</td><td>单纯等待/生理状态，不是标准根</td><td>A29、S5 上下文</td></tr><tr><td>担心、疲劳、紧张、感到热</td><td>情绪/生理感受，无对应主动操作</td><td>不进入根表；仅作语境</td></tr><tr><td>走到月台、走到库位</td><td>移动的微动作；不单列为根；若有独立搬运/运输则归并</td><td>可留作场景路径</td></tr><tr><td>“马来西亚人如何如何”</td><td>国别/族群/宗教不能解释个人</td><td>只保留地点；不做国民性结论</td></tr><tr><td>具体港口、仓库、语言、工资、工时、法规</td><td>题面未给且未核实</td><td>待本地核实清单</td></tr><tr><td>买私人防护用品、比价、找货</td><td>购买/选品层，不在本场景动作根层</td><td>后续市场验证</td></tr><tr><td>把托盘车、叉车、绑扎杆、扭锁当根</td><td>工具/部件不能替代动作；只作形态</td><td>根表与关键词表的形态列</td></tr><tr><td>未发生的事故、拍照、报警、受伤细节</td><td>没有题面或来源支持</td><td>只列异常流程的通常候选，不写成已发生</td></tr></tbody></table></div>
+  </section>
+
+  <section id="evidence">
+    <div class="sec-head"><span class="no">08</span><h2>证据与本地核实</h2><span class="sub">来源线索 ≠ 已核实当地事实</span></div>
+    <div class="card">
+      <p><b>证据状态：</b> <span class="tag tag-service">prompt</span> 用户题面：马来西亚/装卸工/一天；<span class="tag tag-software">source</span> PKA/DOSH 来源线索；<span class="tag tag-service">simulated</span> 详细动作；<span class="tag tag-process">inferred</span> 条件与实体。没有 <b>observed</b>。</p>
+      <ul><li><a href="https://www.pka.gov.my/index.php/en/download/category/163-foreign-worker?download=708:permohonan-surat-sokongan-bagi-pengambilan-pekerja-asing" target="_blank" rel="noopener">Port Klang Authority — foreign-worker support letter (search snippet)</a><div class="small">检索摘要列出港口服务 PACKING/UNPACKING 与 LASHING/UNLASHING；直接打开返回 403。该表格针对外劳申请，不能代表所有马来西亚装卸工。</div></li><li><a href="https://pkapp.pka.gov.my/ancillaryv2/doc/Definisi%20Perkhidmatan%20Sampingan%20Pelabuhan%20BM%20vs%20BI%20kemaskini%2017042025.pdf" target="_blank" rel="noopener">Port Klang Authority — port ancillary service definition (BM/BI)</a><div class="small">检索摘要描述在码头/船上用 lashing bar、twist lock 等固定集装箱；这是港口服务定义，不是所有岗位的工作描述。</div></li><li><a href="https://dosh.gov.my/en/perundangan/garis-panduan/ergonomik/?format=html" target="_blank" rel="noopener">DOSH — Ergonomik / Manual Handling guidelines</a><div class="small">页面列出 Guidelines for Manual Handling at Workplace 2018；抓取被截断，未读全文。不能据此给出具体法律结论。</div></li></ul>
+      <p><b>待本地核实：</b></p>
+      <ul><li>具体工作地点：哪个州、港口/仓库/工厂/月台？B1、B2、B3 中哪一种？</li><li>实际岗位边界：装卸工是否也做绑扎/解绑、扭锁、叉车、吊机信号？需要什么培训/授权？</li><li>语言/术语：现场指令、标签、告示用哪些语言；本地岗位词、货物词是什么？本报告没有使用未核实本地词。</li><li>雇佣与劳动条件：本地/外籍、合同工/临时工、工时、加班、休息日、工资、保险/许可；需看合同与当地机构。</li><li>安全与人工搬运：DOSH 指南如何适用于现场、单件重量/次数、团队搬运、PPE、叉车/登高/吊装授权、天热/降雨停工规则。</li><li>天气与场地：当地近期/季节天气、月台排水、雨棚/篷布、湿滑地面处理。</li><li>班次与餐饮/祈祷等个人安排：是否影响作业顺序，由个人与雇主安排，不能默认。</li><li>任何损伤、泄漏、受潮、短少等，都需要实际工单/现场记录；本场景未假定发生。</li></ul>
+      <div class="note"><p>不提供马来西亚法律、劳动权利、工资、安全合规或本地语言的确定结论；没有市场、价格、供给、销量、搜索量或选品评分。</p></div>
+    </div>
+  </section>
+
+  <section id="review">
+    <div class="sec-head"><span class="no">09</span><h2>反证记录</h2><span class="sub">自审，不是独立第三方</span></div>
+    <div class="table-wrap"><table><thead><tr><th class="">挑战</th><th class="">风险类型</th><th class="">反例/挑战</th><th class="">回应与修复</th><th class="">裁定</th></tr></thead><tbody><tr><td class="id">CH-01</td><td>国别刻板化</td><td>把“马来西亚”写成某种族群/宗教/语言性格</td><td>只保留地点；语言、族群、宗教、雇佣身份均未知；删掉任何国民性解释</td><td>keep，留本地核实</td></tr><tr><td class="id">CH-02</td><td>角色越权</td><td>并非所有装卸工都做船上绑扎、叉车、吊机信号</td><td>B1/B2/B3 分开；A18/A22/A23/A24/A25 标“须授权/培训”；不把它们当每个工人的必做动作</td><td>revise 为条件动作</td></tr><tr><td class="id">CH-03</td><td>原始文本不足</td><td>详细 PPE、篷布、休息、异常处理不在用户原句</td><td>全部标 simulated/inferred；产品词只作候选；本地核实清单列在前面</td><td>不以“已观察”通过</td></tr><tr><td class="id">CH-04</td><td>工具当根</td><td>托盘车、叉车、绑扎杆、扭锁是工具/部件</td><td>只保留动作根；托盘车/叉车作为形态词；扭锁并入 R22 secure×集装箱；工具名不另立根</td><td>修正</td></tr><tr><td class="id">CH-05</td><td>气候/语言假设</td><td>不能假定一定热、下雨，或一定用某种语言</td><td>+雨/+热是条件；语言不清只触发 A06；没有本地词</td><td>keep，待核实</td></tr><tr><td class="id">CH-06</td><td>关键词越界</td><td>关键词可能被当已验证商品/本地搜索词</td><td>全部标“候选”；无价格、供给、销量、搜索量；无本地语言词</td><td>保留为概念词</td></tr><tr><td class="id">CH-07</td><td>纯感知/等待混入</td><td>听交底、等待、休息、喝水不能算根</td><td>A03、A29 无根，列入丢弃；不推“买椅子/防晒”等无关产品</td><td>过滤通过</td></tr></tbody></table></div>
+    <div class="note"><p><b>未解决但已披露的边界：</b>具体现场、岗位授权、语言/术语、雇佣与劳动条件、天气和法规均需本地核实。这是一个模拟场景探针，不是对真实马来西亚装卸工的观察，也不是招聘、法律、医疗或市场结论。</p></div>
+  </section>
+
+  <footer>
+    <p>生成日期：2026-12-18 · 模式：scene_probe（模拟） · 词根 × 候选选品词 · 页面内数据源为用户题面、公开来源线索和模拟；候选产品词均未验证。</p>
+    <p>本页自包含；没有外部脚本、图片或字体请求。搜索框只显示包含关键词的行。</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var input = document.getElementById('filter');
+  if (!input) return;
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    document.querySelectorAll('tbody tr').forEach(function (tr) {
+      var ok = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+      tr.style.display = ok ? '' : 'none';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

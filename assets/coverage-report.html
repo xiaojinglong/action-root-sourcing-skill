@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}} · 覆盖探针报告</title>
+<style>
+  :root{
+    --ink:#111827;--sub:#4b5563;--line:#e5e7eb;--paper:#faf9f7;--card:#fff;
+    --teal:#0d6b5f;--teal-d:#0a4f46;--teal-l:#eaf4f2;
+    --clay:#9a3412;--clay-l:#fff7ed;--amber:#b54708;--amber-l:#fffaeb;--amber-b:#fde68a;
+    --red:#b42318;--red-l:#fef3f2;--green:#067647;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.7;font-size:14px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px 80px}
+  header{background:#0b1f1c;color:#fff;padding:32px 22px 26px}
+  .hd{max-width:1076px;margin:0 auto}
+  .k{font-size:10.5px;letter-spacing:2.6px;color:#5eead4;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:27px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+  .sub{font-size:13px;color:#9ca3af}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+  .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:100px;
+    padding:4px 12px;font-size:11.5px;color:#d1d5db}
+  .chip b{color:#5eead4}
+  section{margin-top:32px}
+  .sh{display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+  .sh .no{font-family:Georgia,serif;font-size:11px;font-weight:700;color:var(--teal);
+    border:1px solid var(--teal);border-radius:3px;padding:1px 6px}
+  .sh h2{font-size:17px;font-weight:700}
+  .sh .n{margin-left:auto;font-size:11.5px;color:var(--sub)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  p.tx{font-size:13px;color:var(--sub);margin-bottom:9px}
+  p.tx:last-child{margin-bottom:0}
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:#fff;margin:12px 0}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th{background:#1f2937;color:#fff;text-align:left;padding:8px 10px;font-size:11px;font-weight:600;
+    white-space:nowrap;border-right:1px solid rgba(255,255,255,.1)}
+  th:last-child{border-right:none}
+  td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sub);line-height:1.6}
+  td b{color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fcfcfb}
+  .c{text-align:center}
+  .actions td{font-size:11.5px;min-width:80px}
+  .actions td:first-child{white-space:nowrap}
+  .pill{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:100px;display:inline-block;white-space:nowrap}
+  .p1{background:#ecfdf3;color:#067647}
+  .p2{background:var(--amber-l);color:var(--amber)}
+  .p3{background:var(--red-l);color:var(--red)}
+  .p4{background:#eff6ff;color:#175cd3}
+  .note{border-radius:9px;padding:12px 16px;font-size:12.5px;line-height:1.8;margin:12px 0}
+  .note.b{background:#eff6ff;border:1px solid #bfdbfe;color:#194185}
+  .note.a{background:var(--amber-l);border:1px solid var(--amber-b);color:#7a2e0e}
+  .note b{font-weight:700}
+  .subline{margin-top:5px;font-size:12px;color:var(--sub)}
+  ul.gaps{margin:0 0 0 18px;color:var(--sub);line-height:1.75}
+  footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:#9ca3af;text-align:center;line-height:1.8}
+  @media(max-width:760px){
+    h1{font-size:21px}
+    .sh{flex-wrap:wrap}
+    .sh .n{margin-left:0;width:100%}
+  }
+  @media print{body{background:#fff}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section,.card,.tw{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div class="k">Action-Root Coverage Report</div>
+    <h1>{{TITLE}}</h1>
+    <div class="sub">{{SUBTITLE}} · 生成于 {{DATE}}</div>
+    <div class="chips">
+      <div class="chip">行业扇区 <b>{{SECTOR_COUNT}}</b></div>
+      <div class="chip">国家/地区 <b>{{COUNTRY_COUNT}}</b></div>
+      <div class="chip">世界区域 <b>{{REGION_COUNT}}</b></div>
+      <div class="chip">规范学科 <b>{{DISCIPLINE_COUNT}}</b></div>
+      <div class="chip">动作 <b>{{ACTION_COUNT}}</b></div>
+      <div class="chip">无购买 <b>{{NONPURCHASE_COUNT}}</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <div class="sh"><span class="no">01</span><h2>覆盖范围与台账</h2><span class="n">{{MODE}}</span></div>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><td style="width:18%"><b>点名项与抽样</b></td><td>{{REQUESTED}}<div class="subline">{{SAMPLING_BASIS}}</div></td></tr>
+        <tr><td><b>证据与路径</b></td><td>{{EVIDENCE_SUMMARY}}</td></tr>
+        <tr><td><b>缺口与未覆盖</b></td><td><ul class="gaps">{{GAPS}}</ul></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note b"><b>边界：</b>本报告是覆盖探针/深挖草稿，不是真实市场或实地调查。行业、国家/地区、学科的出现不等于当地事实；没有来源的语境是假设，需按第 04 节逐项本地核实。覆盖探针不能替代完整宽场景的 ≥21 条有效动作长表。</div>
+</section>
+
+<section>
+  <div class="sh"><span class="no">02</span><h2>覆盖矩阵</h2><span class="n">行业 × 国家/地区 × 学科</span></div>
+  <p class="tx"><b>行业扇区</b>（A–U 为 ISIC 扇区骨架，X 非正式/无偿/社区；只统计本草案实际行）</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>代码</th><th>行业</th><th>抽样组</th><th class="c">动作数</th></tr></thead>
+      <tbody>{{SECTOR_ROWS}}</tbody>
+    </table>
+  </div>
+  <p class="tx"><b>国家/地区</b>（本报告实际用到的样本；全量清单见覆盖协议的国家/地区索引，不把本表当全部）</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>国家/地区</th><th>覆盖区域</th><th>地方/社区</th><th>语言</th><th class="c">动作数</th></tr></thead>
+      <tbody>{{COUNTRY_ROWS}}</tbody>
+    </table>
+  </div>
+  <p class="tx"><b>人文社科视角</b>（规范学科；跨学科只补位，不替代人文/社科基本视角）</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>规范学科</th><th>类别</th><th class="c">动作数</th></tr></thead>
+      <tbody>{{DISCIPLINE_ROWS}}</tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><span class="no">03</span><h2>需求动作长表</h2><span class="n">{{ACTION_COUNT}} 条 · 模拟/假设需核实</span></div>
+  <div class="tw">
+    <table class="actions">
+      <thead><tr><th>编号</th><th>行业扇区</th><th>国家/地区/社区（语言）</th><th>学科</th><th>角色·触发</th><th>动作（动词+对象）</th><th>约束/摩擦</th><th>可观察目标</th><th>语境具体改变什么 / 竞争解释</th><th>本地核实</th><th>证据·语境·路径</th></tr></thead>
+      <tbody>{{ACTION_ROWS}}</tbody>
+    </table>
+  </div>
+  <div class="note b"><b>读法：</b>“语境具体改变什么”和“竞争解释”必须一起看；把文化/国别当唯一原因的行不通过。动作对象、约束和目标按主入口去重。</div>
+</section>
+
+<section>
+  <div class="sh"><span class="no">04</span><h2>本地核实执行单</h2><span class="n">去查、去问、去回填</span></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>动作编号</th><th>必须核实什么</th><th>当前来源/回填状态</th></tr></thead>
+      <tbody>{{LOCAL_ROWS}}</tbody>
+    </table>
+  </div>
+  <div class="note a"><b>未核实 ≠ 不存在：</b>没有本地来源、访谈或观察时，只能把这些项保留为“待核实”，不能写成当地事实、0 或“已观察为零”。</div>
+</section>
+
+<section>
+  <div class="sh"><span class="no">05</span><h2>证据与边界</h2><span class="n">按证据说话</span></div>
+  <div class="note b">{{EVIDENCE_NOTE}}</div>
+  <div class="note a"><b>覆盖 ≠ 全部：</b>本报告只做分层覆盖探针/单点深挖，缺口以第 01 节为准。未进入产品词、评分或选品时，不代表这些步骤已经做过。国别不是人格；当地法规、语言、机构、宗教与习俗必须由本地来源核实。</div>
+</section>
+
+<footer>
+  {{TITLE}} · 覆盖探针报告　|　按 action-root-sourcing 覆盖协议生成　|　{{DATE}}<br>
+  覆盖范围与台账 → 覆盖矩阵 → 动作长表 → 本地核实执行单 → 证据与边界
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "T-01",
+    "prompt": "一个马来西亚装卸工的一天",
+    "expected": "use_skill",
+    "why": "A concrete person/day scene; this is the core scene_probe trigger."
+  },
+  {
+    "id": "T-02",
+    "prompt": "墨西哥亡灵节一家人夜里到墓地，清扫墓碑、摆万寿菊、点燃蜡烛、摆放逝者爱吃的食物、彩绘脸、吹奏小乐器",
+    "expected": "use_skill",
+    "why": "A concrete cultural family event with actions and objects; sourcing-oriented scene analysis applies."
+  },
+  {
+    "id": "T-03",
+    "prompt": "帮我把“周末洗车”拆成动作长表和标准动作词根，不要产品词",
+    "expected": "use_skill",
+    "why": "Action-root analysis is requested even though product keywords are excluded; the skill should honor the fragment boundary."
+  },
+  {
+    "id": "T-04",
+    "prompt": "分析一把折叠伞从购买、使用到丢弃的动作生命周期，给候选选品词",
+    "expected": "use_skill",
+    "why": "Object lifecycle + sourcing intent."
+  },
+  {
+    "id": "T-05",
+    "prompt": "做一个跨行业、跨国家、人文社科的动作词根覆盖探针，列出缺口",
+    "expected": "use_skill",
+    "why": "The skill has an explicit coverage_scan mode."
+  },
+  {
+    "id": "T-06",
+    "prompt": "按场景帮我把一家厨房用品店的货架做个初步规划",
+    "expected": "use_skill",
+    "why": "The skill has an explicit store_plan mode."
+  },
+  {
+    "id": "T-07",
+    "prompt": "这段话描述了医院窗口办事的流程，帮我抽成动作词根和候选产品词",
+    "expected": "use_skill",
+    "why": "A supplied process + action-root sourcing request."
+  },
+  {
+    "id": "N-01",
+    "prompt": "帮我写一篇关于马来西亚装卸工的一天的小说，要有文学性",
+    "expected": "do_not_use",
+    "why": "Pure creative writing; do not turn it into a sourcing report."
+  },
+  {
+    "id": "N-02",
+    "prompt": "墨西哥亡灵节是哪一天？",
+    "expected": "do_not_use",
+    "why": "A simple fact lookup; no scene-to-sourcing task."
+  },
+  {
+    "id": "N-03",
+    "prompt": "把下面这段中文翻译成英文",
+    "expected": "do_not_use",
+    "why": "Translation, not action-root sourcing."
+  },
+  {
+    "id": "N-04",
+    "prompt": "这款商品在马来西亚的售价和销量是多少？帮我查一下",
+    "expected": "do_not_use",
+    "why": "Market-data lookup without a scene; this skill does not provide unverified prices/sales."
+  },
+  {
+    "id": "N-05",
+    "prompt": "帮我修一下这个 Python 报错：ModuleNotFoundError",
+    "expected": "do_not_use",
+    "why": "Software debugging, not scene-to-product analysis."
+  },
+  {
+    "id": "N-06",
+    "prompt": "直接给我十个爆款商品，不要解释过程",
+    "expected": "do_not_use",
+    "why": "The user explicitly rejects the action/evidence process that defines this skill."
+  },
+  {
+    "id": "N-07",
+    "prompt": "把这段会议纪要做成待办清单",
+    "expected": "do_not_use",
+    "why": "A generic summarization task without sourcing/action-root intent."
+  }
+]

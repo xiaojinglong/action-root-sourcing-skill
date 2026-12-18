@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{场景名}} · 选品报告</title>
+<style>
+  :root{
+    --ink:#111827;--sub:#4b5563;--line:#e5e7eb;--paper:#faf9f7;--card:#fff;
+    --teal:#0d6b5f;--teal-d:#0a4f46;--teal-l:#eaf4f2;
+    --clay:#9a3412;--clay-l:#fff7ed;--amber:#b54708;--amber-l:#fffaeb;--amber-b:#fde68a;
+    --red:#b42318;--red-l:#fef3f2;--green:#067647;--green-l:#ecfdf3;--blue:#175cd3;--blue-l:#eff6ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.7;font-size:14px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px 80px}
+
+  header{background:#0b1f1c;color:#fff;padding:32px 22px 26px}
+  .hd{max-width:1076px;margin:0 auto}
+  .k{font-size:10.5px;letter-spacing:2.6px;color:#5eead4;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:27px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+  .sub{font-size:13px;color:#9ca3af}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+  .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:100px;
+    padding:4px 12px;font-size:11.5px;color:#d1d5db}
+  .chip b{color:#5eead4}
+
+  section{margin-top:32px}
+  .sh{display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+  .sh .no{font-family:Georgia,serif;font-size:11px;font-weight:700;color:var(--teal);
+    border:1px solid var(--teal);border-radius:3px;padding:1px 6px}
+  .sh h2{font-size:17px;font-weight:700}
+  .sh .n{margin-left:auto;font-size:11.5px;color:var(--sub)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  p.tx{font-size:13px;color:var(--sub);margin-bottom:9px}
+  p.tx:last-child{margin-bottom:0}
+
+  /* 旅程 */
+  .jr{display:flex;flex-wrap:wrap;gap:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .jnode{flex:1 1 0;min-width:126px;padding:12px 12px;border-right:1px solid var(--line)}
+  .jnode:last-child{border-right:none}
+  .jnode .jn{font-size:10px;color:var(--teal);font-weight:800;letter-spacing:1px}
+  .jnode .jt{font-size:12.5px;font-weight:700;margin:2px 0 5px;line-height:1.45}
+  .jnode .ja{font-size:11.5px;color:var(--clay);font-weight:600;margin-bottom:4px}
+  .jnode .jn2{font-size:11px;color:var(--sub);line-height:1.6}
+
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:#fff;margin:12px 0}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th{background:#1f2937;color:#fff;text-align:left;padding:8px 10px;font-size:11px;font-weight:600;
+    white-space:nowrap;border-right:1px solid rgba(255,255,255,.1)}
+  th:last-child{border-right:none}
+  td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sub);line-height:1.6}
+  td b{color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fcfcfb}
+  .c{text-align:center}
+  .g{color:var(--green);font-weight:700}
+  .a{color:var(--amber);font-weight:700}
+  .r{color:var(--red);font-weight:700}
+  .cut td{opacity:.45;text-decoration:line-through}
+  .pend{background:var(--amber-l)!important;color:var(--amber)}
+
+  .pill{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:100px;display:inline-block;white-space:nowrap}
+  .p1{background:var(--green-l);color:var(--green)}
+  .p2{background:var(--amber-l);color:var(--amber)}
+  .p3{background:var(--red-l);color:var(--red)}
+  .p4{background:var(--blue-l);color:var(--blue)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px 16px}
+  .mini .mt{font-size:12.5px;font-weight:700;margin-bottom:5px;color:var(--teal-d)}
+  .mini p{font-size:11.5px;color:var(--sub);line-height:1.7}
+
+  .note{border-radius:9px;padding:12px 16px;font-size:12.5px;line-height:1.8;margin:12px 0}
+  .note.b{background:var(--blue-l);border:1px solid #bfdbfe;color:#194185}
+  .note.a{background:var(--amber-l);border:1px solid var(--amber-b);color:#7a2e0e}
+  .note.r{background:var(--red-l);border:1px solid #fecaca;color:#7a271a}
+  .note b{font-weight:700}
+
+  /* 执行单 */
+  .task{border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;
+    background:#fff;padding:12px 16px;margin-bottom:9px}
+  .task .th{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .task .tid{background:var(--amber);color:#fff;font-size:10px;font-weight:800;padding:1px 7px;border-radius:4px}
+  .task .tt2{font-size:13px;font-weight:700}
+  .task dl{font-size:11.5px;line-height:1.85}
+  .task dt{color:#9ca3af;float:left;width:62px;clear:left}
+  .task dd{margin-left:62px;color:var(--ink)}
+  .task .k2{font-family:ui-monospace,Consolas,monospace;background:#f3f4f6;border-radius:4px;padding:1px 5px;font-size:11px}
+
+  footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:#9ca3af;text-align:center;line-height:1.8}
+
+  @media(max-width:760px){
+    .jr .jnode{flex:1 1 46%;border-bottom:1px solid var(--line)}
+    .grid2{grid-template-columns:1fr}
+    h1{font-size:21px}
+  }
+  @media print{body{background:#fff}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section,.card,.task{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div class="k">Action-Root Sourcing Report</div>
+    <h1>{{场景名}}</h1>
+    <div class="sub">{{平台}} · {{目标市场}} · 生成于 {{日期}}</div>
+    <div class="chips">
+      <div class="chip">人群 <b>{{谁}}</b></div>
+      <div class="chip">旅程 <b>{{N}} 段</b></div>
+      <div class="chip">动作 <b>{{N}} 个</b></div>
+      <div class="chip">候选品 <b>{{N}} 个</b></div>
+      <div class="chip">待回填 <b>{{N}} 项</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- 00 覆盖面（仅跨行业/国家/文化或广度探针；单场景完整报告可删除本节） -->
+<section>
+  <div class="sh"><span class="no">00</span><h2>覆盖范围与台账</h2><span class="n">broad 或 targeted · 先看覆盖再看动作</span></div>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><td style="width:18%"><b>模式与范围</b></td><td>{{broad 广度探针 / targeted 单点}} · {{点名项或分层抽样依据}}</td></tr>
+        <tr><td><b>实际覆盖</b></td><td>{{行业扇区与四组、国家/区域、规范学科；点名项 X/Y}}</td></tr>
+        <tr><td><b>语境依据</b></td><td>{{题面 / 本地来源 / 假设 / 未知；来源与查询日期}}</td></tr>
+        <tr><td><b>缺口与未覆盖</b></td><td>{{漏掉的点名项、未核实条件、语言/访问限制、证据缺口}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>编号</th><th>行业扇区</th><th>国家 · 地区 · 地方/社区</th><th>学科视角</th><th>角色与触发</th><th>动作（动词 + 对象）</th><th>语境具体改变了什么</th><th>本地核实</th><th>证据 · 商业化路径</th></tr></thead>
+      <tbody>
+        <tr><td>{{C编号}}</td><td>{{A–U / X}}</td><td>{{国家 · 世界区域 · 地方/社区}}</td><td>{{规范学科}}</td><td>{{角色 · 触发}}</td><td>{{动词 + 对象}}</td><td>{{制度/语言/日历/基础设施等具体差异，不用国民性}}</td><td>{{核什么、去哪里、搜什么}}</td><td>{{observed/prompt/simulated/inferred · physical/software/service/process/non_purchase}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- 全国家/地区分批复用时保留本表；否则删除 -->
+  <div class="tw">
+    <table>
+      <thead><tr><th>区域</th><th>国家/地区</th><th>状态</th><th>语境卡/来源</th><th>已落入动作</th><th>缺口/下一步</th></tr></thead>
+      <tbody>
+        <tr><td>{{区域}}</td><td>{{国家/地区}}</td><td>{{未开始 / 语境卡 / 动作草稿 / 本地核实 / 不适用}}</td><td>{{来源或待填}}</td><td>{{动作编号或待填}}</td><td>{{缺口或下一步}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note b"><b>边界：</b>broad 最低样本是 5 行业/4 组、5 国家/3 区域、5 个规范学科（人文与社科各至少 1）、12 条动作和至少 1 条 non_purchase；覆盖探针不能替代完整宽场景的 ≥21 条有效动作长表。国别不是人格；无来源的文化/制度条件标假设或未知，并写本地核实。单场景报告删除本节。</div>
+</section>
+
+<!-- 01 场景卡 -->
+<section>
+  <div class="sh"><span class="no">01</span><h2>场景卡</h2><span class="n">第 1 步</span></div>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><td style="width:20%"><b>场景名</b></td><td>{{谁 + 什么条件 + 在哪 + 干什么}}</td></tr>
+        <tr><td><b>市场基础盘</b></td><td>{{人口/玩法/气候/消费习惯/主平台}}　<span class="pill p4">来源标注</span></td></tr>
+        <tr><td><b>范围与角色分支</b></td><td>{{宽窄、条件差异、不适用项；正式去重数见长表}}</td></tr>
+        <tr><td><b>重复频率</b></td><td>{{每周 / 每月}}</td></tr>
+        <tr><td><b>失败代价</b></td><td>{{做错会损失什么}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 02 旅程 -->
+<section>
+  <div class="sh"><span class="no">02</span><h2>用户旅程</h2><span class="n">第 2 步 · {{N}} 段</span></div>
+  <div class="jr">
+    <div class="jnode"><div class="jn">①</div><div class="jt">{{阶段名}}</div><div class="ja">{{动作}}</div><div class="jn2">{{需求}}</div></div>
+    <!-- 按实际阶段与角色分支展开；无证据的节点标待验证，不固定段数 -->
+  </div>
+  <div class="note b"><b>动机补盲：</b>{{交叉检查适用的等待、恢复、审美与归属、享受与好奇、社交、速查与系统学习；注明关联动作或具体不适用理由}}</div>
+</section>
+
+<!-- 03 动作词根 -->
+<section>
+  <div class="sh"><span class="no">03</span><h2>需求动作长表</h2><span class="n">第 3 步 · 去重且保留非商品需求</span></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>编号 / 阶段</th><th>分支 / 条件</th><th>角色与触发</th><th>动作与对象</th><th>动作词根</th><th>需求词根</th><th>现用办法</th><th>具体约束、摩擦或主动偏好</th><th>可观察目标</th><th>证据</th></tr></thead>
+      <tbody>
+        <tr><td>{{A编号 / 阶段}}</td><td>{{分支 / 条件}}</td><td>{{条件}}</td><td>{{动词 + 对象}}</td><td>{{动作词根}}</td><td>{{需求词根}}</td><td>{{现法或待查}}</td><td>{{约束或失败}}</td><td>{{可观察变化}}</td><td>{{模拟或带来源的行为证据}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note b">宽场景至少 21 条去重且具具体条件的动作；窄场景不凑数。模拟、已观察与反证分开；频率没有记录就不打分。商业短名单不能代替长表。</div>
+</section>
+
+<!-- 03b 标准动作词根 -->
+<section>
+  <div class="sh"><span class="no">03b</span><h2>标准动作词根表</h2><span class="n">主动操作 + 绑定实体 + 来源动作</span></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>根编号</th><th>标准词根</th><th>中文/同义簇</th><th>绑定实体</th><th>实体来源</th><th>来源动作</th><th>分支 / 条件</th><th>路径</th></tr></thead>
+      <tbody>
+        <tr><td>{{R01}}</td><td>{{secure}}</td><td>{{固定；fix/fasten/lock}}</td><td>{{fishing rod}}</td><td>{{explicit / inferred}}</td><td>{{A01}}</td><td>{{分支 / 条件}}</td><td>{{physical/software/service/process/non_purchase/unknown}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note b">标准词根只从明确的主动操作提取：感知、情绪、纯姿态、单纯等待、抽象体验留在动作表/语境，不进入此表；同义表达按一个标准词根计数，实体的明确/推断标注和本地核实要求见 <code>references/action-root-extraction.md</code>。选品词必须追溯到根和动作。</div>
+</section>
+
+<!-- 04 产品词 -->
+<section>
+  <div class="sh"><span class="no">04</span><h2>选品词（产品词）裂变矩阵</h2><span class="n">第 4 步</span></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:14%">动作＼对象</th><th>{{对象1}}</th><th>{{对象2}}</th><th>{{对象3}}</th></tr></thead>
+      <tbody>
+        <tr><td><b>{{动作}}</b></td><td>{{产品词}}</td><td>{{产品词}}</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:22%">候选产品词</th><th style="width:18%">对应动作</th><th style="width:20%">对应场景</th><th style="width:20%">供给状态</th><th style="width:20%">来源</th></tr></thead>
+      <tbody>
+        <tr><td><b>{{词}}</b></td><td>{{动作}}</td><td>{{阶段}}</td><td class="pend">⚠️ 待回填</td><td>矩阵组合</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 05 双层验证 -->
+<section>
+  <div class="sh"><span class="no">05</span><h2>双层验证 · 双指标</h2><span class="n">第 5 步</span></div>
+  <div class="grid2">
+    <div class="mini"><div class="mt">第一层 · 国内供给</div><p>{{供应链是否成立}}　<span class="pill p4">⚠️ 待回填</span></p></div>
+    <div class="mini"><div class="mt">第二层 · 海外在售</div><p>{{有效卖家数 / 价格带}}　<span class="pill p4">⚠️ 待回填</span></p></div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:22%">品</th><th style="width:12%">需求强度</th><th style="width:12%">有效竞争</th>
+        <th style="width:14%">决策矩阵</th><th style="width:20%">四维快筛</th><th style="width:20%">梯队</th></tr></thead>
+      <tbody>
+        <tr><td><b>{{品}}</b></td><td class="c">{{0-12}}</td><td class="c">{{N}} 家</td>
+          <td class="c">{{矩阵结果或待回填}}</td><td class="c">{{四维依据或待核}}</td><td class="c">{{证据充分才定级}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 06 快筛与梯队 -->
+<section>
+  <div class="sh"><span class="no">06</span><h2>三梯队与已划掉</h2><span class="n">第 6 步</span></div>
+  <div class="grid3">
+    <div class="mini" style="border-top:3px solid var(--green)">
+      <div class="mt" style="color:var(--green)">🟢 优先做</div>
+      <p>{{品名 list}}</p></div>
+    <div class="mini" style="border-top:3px solid var(--amber)">
+      <div class="mt" style="color:var(--amber)">🟡 差异化做</div>
+      <p>{{品名 list}}</p></div>
+    <div class="mini" style="border-top:3px solid var(--red)">
+      <div class="mt" style="color:var(--red)">🔴 避开</div>
+      <p>{{品名 list}}</p></div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:24%">已划掉的品</th><th style="width:76%">死因</th></tr></thead>
+      <tbody>
+        <tr><td><b>{{品}}</b></td><td>{{体积重 / 客单过低 / 合规不可解 / 红海 / 弱需求}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 07 测款 -->
+<section>
+  <div class="sh"><span class="no">07</span><h2>测款计划</h2><span class="n">第 7 步</span></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:18%">品</th><th style="width:14%">首批</th><th style="width:14%">周期</th>
+        <th style="width:18%">止损线</th><th style="width:18%">达标信号</th><th style="width:18%">决策</th></tr></thead>
+      <tbody>
+        <tr><td><b>{{候选或现法对照}}</b></td><td class="c">{{未获放行则只对照样品，不建议首批}}</td><td class="c">{{达到前置条件再定窗口}}</td>
+          <td>{{损失上限及停止条件}}</td><td>{{可观察目标或可比交易信号}}</td><td>{{待证、再测或停止}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 08 店铺矩阵 -->
+<section>
+  <div class="sh"><span class="no">08</span><h2>垂类店铺矩阵</h2><span class="n">可选 · 要整店时输出</span></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:16%">货架分区</th><th>引流款</th><th>利润款</th><th>连带款</th><th>形象款</th></tr></thead>
+      <tbody>
+        <tr><td><b>{{分区}}</b></td><td>{{SKU}}</td><td>{{SKU}}</td><td>{{SKU}}</td><td>{{SKU}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note a"><b>缺口清单比已有清单更重要</b>——它直接告诉你下一批该找什么品。</div>
+</section>
+
+<!-- 09 执行单 -->
+<section>
+  <div class="sh"><span class="no">09</span><h2>执行单 · 需要你去查的</h2><span class="n">AI 做不到的部分</span></div>
+
+  <div class="task">
+    <div class="th"><span class="tid">T01</span><span class="tt2">1688 供给验证：{{产品词}}</span></div>
+    <dl>
+      <dt>目的</dt><dd>确认供应链存在、拿到到手价</dd>
+      <dt>去哪</dt><dd>1688.com 搜索框</dd>
+      <dt>搜索词</dt><dd><span class="k2">{{可直接复制的词}}</span></dd>
+      <dt>看什么</dt><dd>有没有货 / 到手价 / 起订量 / 可代发</dd>
+      <dt>记录</dt><dd><span class="k2">产品词|有货Y/N|最低价|最高价|起订|可代发Y/N</span></dd>
+      <dt>耗时</dt><dd>≈10 分钟</dd>
+      <dt>回填</dt><dd>报告 §4 供给状态列</dd>
+    </dl>
+  </div>
+
+  <!-- 复制更多任务 -->
+
+</section>
+
+<!-- 10 诚实标注 -->
+<section>
+  <div class="sh"><span class="no">10</span><h2>诚实标注</h2><span class="n">验证等级</span></div>
+  <div class="grid3">
+    <div class="mini"><div class="mt">行为证据</div><p>{{实际观察、原话或记录；注明来源和范围}}</p></div>
+    <div class="mini"><div class="mt">商品存在</div><p>{{可核对的同规格货源或在售；不代表购买}}</p></div>
+    <div class="mini"><div class="mt">目标市场交易</div><p>{{同站、同规格的可比交易信号；缺则待回填}}</p></div>
+    <div class="mini"><div class="mt">模拟假设</div><p>{{尚未查证的动作和约束}}</p></div>
+    <div class="mini"><div class="mt">⚠️ 待回填</div><p>{{等你查完才能确定的字段，共 {{N}} 项}}</p></div>
+    <div class="mini"><div class="mt">🔴 不可得</div><p>{{真实转化率 / 竞品成本等，及对结论的影响}}</p></div>
+  </div>
+  <div class="note r"><b>本报告中没有任何一项是用估算数字冒充查证结果的。</b>
+    标 ⚠️ 的字段在回填前，相关结论只能视为假设。</div>
+</section>
+
+<footer>
+  {{场景名}} · 选品报告　|　按动作词根需求选品法 SOP 生成　|　{{日期}}<br>
+  覆盖台账（广度题可选） → 场景卡 → 旅程 → 标准动作词根 → 选品词（产品词） → 双层验证 → 四维快筛 → 测款 → 店铺矩阵 → 执行单
+</footer>
+
+</div>
+</body>
+</html>

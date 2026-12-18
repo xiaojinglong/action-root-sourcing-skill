@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>程序员上班的一天 · 需求动作复测</title><style>
+  :root{
+    --ink:#111827;--sub:#4b5563;--line:#e5e7eb;--paper:#faf9f7;--card:#fff;
+    --teal:#0d6b5f;--teal-d:#0a4f46;--teal-l:#eaf4f2;
+    --clay:#9a3412;--clay-l:#fff7ed;--amber:#b54708;--amber-l:#fffaeb;--amber-b:#fde68a;
+    --red:#b42318;--red-l:#fef3f2;--green:#067647;--green-l:#ecfdf3;--blue:#175cd3;--blue-l:#eff6ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.7;font-size:14px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px 80px}
+
+  header{background:#0b1f1c;color:#fff;padding:32px 22px 26px}
+  .hd{max-width:1076px;margin:0 auto}
+  .k{font-size:10.5px;letter-spacing:2.6px;color:#5eead4;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:27px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+  .sub{font-size:13px;color:#9ca3af}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+  .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:100px;
+    padding:4px 12px;font-size:11.5px;color:#d1d5db}
+  .chip b{color:#5eead4}
+
+  section{margin-top:32px}
+  .sh{display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+  .sh .no{font-family:Georgia,serif;font-size:11px;font-weight:700;color:var(--teal);
+    border:1px solid var(--teal);border-radius:3px;padding:1px 6px}
+  .sh h2{font-size:17px;font-weight:700}
+  .sh .n{margin-left:auto;font-size:11.5px;color:var(--sub)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  p.tx{font-size:13px;color:var(--sub);margin-bottom:9px}
+  p.tx:last-child{margin-bottom:0}
+
+  /* 旅程 */
+  .jr{display:flex;flex-wrap:wrap;gap:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .jnode{flex:1 1 0;min-width:126px;padding:12px 12px;border-right:1px solid var(--line)}
+  .jnode:last-child{border-right:none}
+  .jnode .jn{font-size:10px;color:var(--teal);font-weight:800;letter-spacing:1px}
+  .jnode .jt{font-size:12.5px;font-weight:700;margin:2px 0 5px;line-height:1.45}
+  .jnode .ja{font-size:11.5px;color:var(--clay);font-weight:600;margin-bottom:4px}
+  .jnode .jn2{font-size:11px;color:var(--sub);line-height:1.6}
+
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:#fff;margin:12px 0}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th{background:#1f2937;color:#fff;text-align:left;padding:8px 10px;font-size:11px;font-weight:600;
+    white-space:nowrap;border-right:1px solid rgba(255,255,255,.1)}
+  th:last-child{border-right:none}
+  td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sub);line-height:1.6}
+  td b{color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fcfcfb}
+  .c{text-align:center}
+  .g{color:var(--green);font-weight:700}
+  .a{color:var(--amber);font-weight:700}
+  .r{color:var(--red);font-weight:700}
+  .cut td{opacity:.45;text-decoration:line-through}
+  .pend{background:var(--amber-l)!important;color:var(--amber)}
+
+  .pill{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:100px;display:inline-block;white-space:nowrap}
+  .p1{background:var(--green-l);color:var(--green)}
+  .p2{background:var(--amber-l);color:var(--amber)}
+  .p3{background:var(--red-l);color:var(--red)}
+  .p4{background:var(--blue-l);color:var(--blue)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px 16px}
+  .mini .mt{font-size:12.5px;font-weight:700;margin-bottom:5px;color:var(--teal-d)}
+  .mini p{font-size:11.5px;color:var(--sub);line-height:1.7}
+
+  .note{border-radius:9px;padding:12px 16px;font-size:12.5px;line-height:1.8;margin:12px 0}
+  .note.b{background:var(--blue-l);border:1px solid #bfdbfe;color:#194185}
+  .note.a{background:var(--amber-l);border:1px solid var(--amber-b);color:#7a2e0e}
+  .note.r{background:var(--red-l);border:1px solid #fecaca;color:#7a271a}
+  .note b{font-weight:700}
+
+  /* 执行单 */
+  .task{border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;
+    background:#fff;padding:12px 16px;margin-bottom:9px}
+  .task .th{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .task .tid{background:var(--amber);color:#fff;font-size:10px;font-weight:800;padding:1px 7px;border-radius:4px}
+  .task .tt2{font-size:13px;font-weight:700}
+  .task dl{font-size:11.5px;line-height:1.85}
+  .task dt{color:#9ca3af;float:left;width:62px;clear:left}
+  .task dd{margin-left:62px;color:var(--ink)}
+  .task .k2{font-family:ui-monospace,Consolas,monospace;background:#f3f4f6;border-radius:4px;padding:1px 5px;font-size:11px}
+
+  footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:#9ca3af;text-align:center;line-height:1.8}
+
+  @media(max-width:760px){
+    .jr .jnode{flex:1 1 46%;border-bottom:1px solid var(--line)}
+    .grid2{grid-template-columns:1fr}
+    h1{font-size:21px}
+  }
+  @media print{body{background:#fff}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section,.card,.task{break-inside:avoid}}
+</style></head><body><header><div class="hd"><p class="k">动作词根 · R01 离线复测</p><h1>普通程序员上班的一天</h1><p class="sub">28 条模拟候选；保守复核保留 26 条。未观测真实用户，未验证市场购买。</p></div></header><main class="wrap"><p class="tx"><strong>离线 SOP 复测，不是真实选品。</strong> 本报告仅验证能否从一天的行为推导可查证的需求假设。没有用户观察材料；表内角色、现用做法和摩擦均为模拟，不是访谈、频率或已发生的失败。平台、目标市场、预算未指定；不联网、不采购、不安排投放。</p>
+<section id="step-1"><div class="sh"><h2>1｜场景卡</h2></div>
+<p class="tx"><strong>硬条件</strong>：普通程序员、一个工作日。<strong>宽场景</strong>，从起床到次日准备；不假定人人加班、玩游戏或购买数码配件。</p>
+<p class="tx"><strong>甲｜公交转地铁、工位固定</strong>：公共交通段可能站立；可在固定工位操作，不假设能在车上用电脑。</p>
+<p class="tx"><strong>乙｜骑车到办公室、使用共享工位</strong>：头盔只在停车后收；共享工位当日归还，不能把私人用品留在桌上。</p>
+<p class="tx"><strong>丙｜居家办公、傍晚按约定接孩子</strong>：晨间无通勤；开会和交接受家人共处、接送时间约束。家庭责任不默认套给甲、乙。</p>
+</section>
+<section id="step-2"><div class="sh"><h2>2｜旅程图</h2></div>
+<div class="tw"><table><thead><tr><th scope="col">角色</th><th scope="col">晨起与通勤 / 就位</th><th scope="col">上午主任务</th><th scope="col">午间吃喝 / 社交</th><th scope="col">下午协作 / 信息流</th><th scope="col">下班 / 晚间 / 次日准备</th></tr></thead><tbody><tr><td>甲</td><td>穿外套 → 刷闸 → 收伞 → 固定工位放包</td><td>恢复任务 → 复现工单</td><td>排队买饭 → 加水</td><td>同步评审意见 → 会后检索</td><td>下班收提醒 → 回家休息 → 核对次日到场</td></tr><tr><td>乙</td><td>穿骑行外层 → 停车后收头盔 → 搭共享工位</td><td>接显示器 → 开发测试</td><td>带饭时冷藏、加热后收拾</td><td>临时找搭档 → 回工位继续</td><td>归还工位 → 骑车返程 → 给车灯充电（如需）</td></tr><tr><td>丙</td><td>晨起换装（视需要） → 在家就位；通勤不适用</td><td>清空工作面 → 远程开会</td><td>在家热饭；办公室聚餐不适用</td><td>处理失败构建 → 发交接</td><td>按时离桌去接孩子 → 清空共用桌 → 排次日安静时段</td></tr></tbody></table></div>
+<p class="tx">箭头表示可能的节点顺序，不表示每天都会做。晚间娱乐不指定共同爱好；仅在它与休息或工作提醒发生有条件的冲突时纳入。返程的普通骑行和晨间骑行不重复计数。</p>
+</section>
+<section id="step-3"><div class="sh"><h2>3｜需求动作长表</h2></div>
+<p class="tx">审核口径：按「对象 × 约束 × 可观察结果」合并；未把普通骑行的来回、重复查同一条信息或同一次接线的失败补救另计。下表 <strong>28 条模拟有效动作</strong>，分布在晨起、通勤、就位、主任务、午间、协作/学习、返家收尾等阶段；「模拟」仅表示可查证假设，均无行为证据。「当前办法」是待核的可能做法，不是观察记录。</p>
+<div class="tw"><table><thead><tr><th scope="col">编号</th><th scope="col">旅程节点</th><th scope="col">角色 / 触发条件</th><th scope="col">动作（动词＋对象）</th><th scope="col">动作词根</th><th scope="col">需求词根</th><th scope="col">当前办法或未知</th><th scope="col">具体约束 / 摩擦</th><th scope="col">可观察的目标结果</th><th scope="col">证据状态</th></tr></thead><tbody><tr><td>A01</td><td>晨起穿着</td><td>甲／出门凉、办公室暖</td><td>搭配可脱外层</td><td>搭配</td><td>冷热切换</td><td>薄外套叠穿</td><td>若包已满，脱下来的外套没有收纳位</td><td>进办公室后外套能收好，不必全程手提或占邻座</td><td>模拟</td></tr><tr><td>A02</td><td>晨起穿着</td><td>乙／骑行路面湿、到岗要换装</td><td>隔开放入干净换衣</td><td>隔放</td><td>干湿分离</td><td>普通布袋</td><td>衣物需与可能打湿的雨具共用一只通勤包</td><td>到岗取出换衣时没有被包内湿物沾湿</td><td>模拟</td></tr><tr><td>A03</td><td>通勤换乘</td><td>甲／必须刷实体交通卡、另一只手拎包</td><td>取出交通卡</td><td>取出</td><td>单手可达</td><td>外套口袋或钱包</td><td>不同外套换着穿时卡位会变，闸前不宜停下翻包</td><td>不摘肩包、不停步翻找即可完成刷卡</td><td>模拟</td></tr><tr><td>A04</td><td>通勤到达</td><td>甲／下雨，进入办公楼前</td><td>收纳滴水雨伞</td><td>收纳</td><td>滴水控制</td><td>楼内伞架或塑料袋</td><td>公用架若无空位，雨伞需随身带到工位</td><td>雨伞放定后，从入口到工位未留下可见水滴</td><td>模拟</td></tr><tr><td>A05</td><td>到场停车</td><td>乙／锁车后需把头盔带到楼上</td><td>携带骑行头盔</td><td>携带</td><td>腾手</td><td>手提或塞包</td><td>头盔装不进已装电脑的通勤包，进门仍要刷卡</td><td>从车位到工位无需把头盔放在地上腾手刷卡</td><td>模拟</td></tr><tr><td>A06</td><td>工位就位</td><td>甲／固定工位桌下狭窄</td><td>放置电脑包</td><td>放置</td><td>足部避让</td><td>靠椅脚放包</td><td>转椅活动区与包位重叠，且不能占通道</td><td>坐下和起身时脚不踢包，包体不伸进过道</td><td>模拟</td></tr><tr><td>A07</td><td>工位就位</td><td>乙／共享桌每日可能不同</td><td>连接外接显示器</td><td>连接</td><td>接口兼容</td><td>随身转接线或借线</td><td>电脑和当日桌面的接口未必匹配；权限或设备规格未知</td><td>插接后系统识别外屏并显示测试窗口，无需换工位</td><td>模拟</td></tr><tr><td>A08</td><td>工位就位</td><td>丙／家用餐桌早餐后兼作办公桌</td><td>清理饮食残留</td><td>清理</td><td>干净工作面</td><td>抹布加自然晾干</td><td>桌面有水渍和碎屑，但电脑接着要就位</td><td>放下电脑前，预定区域没有可见碎屑，纸巾按压无湿痕</td><td>模拟</td></tr><tr><td>A09</td><td>主任务启动</td><td>甲／隔夜接着做未完工单</td><td>恢复前一日工作上下文</td><td>恢复</td><td>状态延续</td><td>历史记录与个人便签</td><td>分支、待验证文件和工单散在多个窗口</td><td>从同一条交接记录找到对应工单、分支及下一项检查</td><td>模拟</td></tr><tr><td>A10</td><td>主任务排查</td><td>甲／工单附有多份测试输入</td><td>复现工单异常</td><td>复现</td><td>输入可追溯</td><td>从消息或附件里挑样例</td><td>多个版本同名，可能拿错输入；仅限授权测试环境</td><td>记录可复查的输入版本、预期输出和实际输出</td><td>模拟</td></tr><tr><td>A11</td><td>主任务测试</td><td>乙／分支测试与本机旧进程冲突</td><td>释放本机测试端口</td><td>释放</td><td>环境复位</td><td>查看进程后手动停止</td><td>共享桌不是共享设备；同一台笔记本仍可能残留昨天自开的进程</td><td>停止指定的自有进程后，测试能绑定预定端口且未关闭无关进程</td><td>模拟</td></tr><tr><td>A12</td><td>远程会议</td><td>丙／共处家人可能开门询问</td><td>标示正在开会</td><td>标示</td><td>免口头打断</td><td>口头提前说过或合门</td><td>临时会议未能提前逐人通知；不阻止紧急进门</td><td>门外家人不敲门也能正确辨认当前可否打扰</td><td>模拟</td></tr><tr><td>A13</td><td>远程会议</td><td>丙／会议中需共享单个应用</td><td>选择共享窗口</td><td>选择</td><td>内容边界</td><td>从共享选择框临时选窗</td><td>同类窗口多，可能呈现与会议无关的内容</td><td>共享预览仅有指定窗口，不含私人聊天或通知</td><td>模拟</td></tr><tr><td>A14</td><td>午餐外出</td><td>甲／去的餐厅需现场排队</td><td>判断可排队餐档</td><td>判断</td><td>返岗时间可控</td><td>到店看队尾</td><td>午休结束前有既定会议，换店也有步行成本</td><td>买饭前能选出预计可在返岗截止前吃完的档口，事后核对是否按时</td><td>模拟</td></tr><tr><td>A15</td><td>午餐准备</td><td>乙／自带盒饭且公司允许使用公用冰箱</td><td>标记冷藏饭盒</td><td>标记</td><td>防误拿</td><td>在盒盖贴纸</td><td>同类饭盒集中放置，纸签遇冷凝水可能脱落</td><td>午餐时能不打开他人饭盒，凭标签找到自己的盒子</td><td>模拟</td></tr><tr><td>A16</td><td>午餐收拾</td><td>乙／加热后要把饭盒带回家</td><td>隔离饭盒残汁</td><td>隔离</td><td>防渗污染</td><td>冲洗或套袋</td><td>公司不一定方便彻底清洗，饭盒与电脑分隔仍有限</td><td>到家取出饭盒时，包内与饭盒外的相邻物品无可见油水</td><td>模拟</td></tr><tr><td>A17</td><td>午间补水</td><td>甲／饮水机出水口与水瓶尺寸不合</td><td>灌满自带水瓶</td><td>灌装</td><td>容器适配</td><td>倾斜瓶身接水</td><td>高瓶需倾斜，离目标水位越近越容易溢出</td><td>水到预定刻度且瓶外、接水台没有新增水迹</td><td>模拟</td></tr><tr><td>A18</td><td>居家午餐</td><td>丙／热饭后紧接一场线上会议</td><td>定时加热午饭</td><td>加热</td><td>任务收口提醒</td><td>微波炉提示音或手机闹钟</td><td>离开厨房回工作位后不一定听到提示</td><td>开会前确认食物已取出、加热设备已结束，无需中途离席</td><td>模拟</td></tr><tr><td>A19</td><td>协作评审</td><td>甲／同一个修改建议散在会议和聊天中</td><td>归并评审待办</td><td>归并</td><td>责任可回查</td><td>手抄到工单评论</td><td>零散口头决定和聊天意见可能互相覆盖</td><td>在唯一待办条目看到最终动作、责任人和原讨论指针</td><td>模拟</td></tr><tr><td>A20</td><td>临时协作</td><td>乙／共享工位无固定座位，需要搭档快速碰面</td><td>告知当前工位</td><td>告知</td><td>当日可寻址</td><td>发桌号或楼层照片</td><td>同楼层可能有重复桌号，只有桌号不能定位</td><td>搭档凭一次消息找到正确桌位，不再追问区域</td><td>模拟</td></tr><tr><td>A21</td><td>技能学习</td><td>甲／评审后要查证一个陌生概念</td><td>检索可用技术说明</td><td>检索</td><td>检索复现</td><td>事后从聊天消息找关键词</td><td>口头名称不完整，且不同版本的说明不通用</td><td>在笔记留下一条匹配项目版本的说明，并能按记录再次找到它</td><td>模拟</td></tr><tr><td>A22</td><td>例外处理</td><td>丙／构建失败恰逢必须外出</td><td>交接失败构建</td><td>交接</td><td>不中断接手</td><td>给同事发失败截图</td><td>可以发授权日志，但截图常没有构建号或已试步骤</td><td>同事无需等丙回复，就能定位失败运行及下一步</td><td>模拟</td></tr><tr><td>A23</td><td>离岗归还</td><td>乙／共享工位当晚还会供他人使用</td><td>归还公用转接件</td><td>归还</td><td>资产区分</td><td>插在桌上或收进盒子</td><td>个人与公用转接件外观相近；私人器材还要带走</td><td>离开前清单可核：公用件在标记位置，个人件在包内</td><td>模拟</td></tr><tr><td>A24</td><td>接送出门</td><td>丙／须在约定时点出发、手头任务未完</td><td>设置离桌提醒</td><td>设置</td><td>时间边界</td><td>日历提醒或家人来电</td><td>专注任务时可能忽略电脑上与普通工作通知相同的弹窗</td><td>到达自定的最晚离桌时点前确认提醒并离桌</td><td>模拟</td></tr><tr><td>A25</td><td>晚间次日准备</td><td>乙／预计次日低照度出发，使用可充电车灯</td><td>检查并补足车灯电量</td><td>检查补电</td><td>出发可用</td><td>出门前看灯或回家即充</td><td>灯与车停放处、充电处可能不在同一地点；指示不一定明显</td><td>睡前按灯具说明核对指示，次日出发前可正常点亮</td><td>模拟</td></tr><tr><td>A26</td><td>家庭空间复位</td><td>丙／晚餐前共用桌须恢复为餐桌</td><td>收起办公设备</td><td>收起</td><td>空间复位</td><td>散件分次移到柜里</td><td>线材散布、与家人共用插座时不能随意拔电</td><td>到用餐前桌面可摆餐具，工作设备归到指定位置，家用设备仍通电</td><td>模拟</td></tr><tr><td>A27</td><td>晚间休息</td><td>甲／个人放松时仍收到非值班工作消息</td><td>屏蔽非紧急工作提醒</td><td>屏蔽</td><td>休息隔离</td><td>逐个应用静音</td><td>普通工作群、家庭电话和约定紧急通道可能用同一设备</td><td>在自定休息窗口内普通群不弹提醒，测试紧急通道仍可达</td><td>模拟</td></tr><tr><td>A28</td><td>次日准备</td><td>甲／次日上午工作地点和往常不同</td><td>核对次日到场地点</td><td>核对</td><td>地点一致</td><td>临睡前看日历</td><td>更新可能只在通知串发出，旧日历地点仍在</td><td>睡前记录的地址与最新正式通知一致，可据此规划次日出门</td><td>模拟</td></tr></tbody></table></div>
+<p class="tx">反证处理：如果回访发现 A03 的固定卡位在上述条件下始终可单手使用，或 A27 的现有免打扰已满足通道规则，则把相应动作转为反证，不计未满足需求；目前没有行为材料，不能预先宣告解决或未解决。</p>
+</section>
+<section id="step-4"><div class="sh"><h2>4｜动作 → 方案 / 产品词</h2></div>
+<p class="tx">以下为自拟中文检索串，不是用户原词，也不是商品存在证据。仅用 P 编号追踪值得与现用办法做对照的实物假设；不强制每个动作商品化。</p>
+<div class="tw"><table><thead><tr><th scope="col">动作编号</th><th scope="col">现用办法 / 优先比较的非商品方案</th><th scope="col">检索串 / 实物条件</th></tr></thead><tbody><tr><td>A01</td><td>先试现有可折叠外套或工位衣钩，看收好后是否占座</td><td><code>通勤 薄外套 自收纳</code>（现有办法不足才看）</td></tr><tr><td>A02</td><td>现有布袋分区 vs 可清洗隔水袋</td><td>P1 <code>通勤 换洗衣物 干湿分离袋 独立湿仓</code></td></tr><tr><td>A03</td><td>统一卡位 vs 可固定、无需摘包的卡套</td><td><code>通勤 交通卡 单手抽取 背包固定卡套</code>（先核是否必须用实体卡）</td></tr><tr><td>A04</td><td>先查楼内伞架，再对照可拆洗吸水袋</td><td>P2 <code>办公通勤 折叠伞 吸水伞套 可拆洗</code></td></tr><tr><td>A05</td><td>先试背包原有外扣或指定头盔寄放点</td><td><code>骑行 通勤 头盔 外挂网兜 背包固定</code>（只比较停车后携带）</td></tr><tr><td>A06</td><td>优先改包位；桌侧有空间且物业允许才比较挂件</td><td><code>办公桌 电脑双肩包 免打孔 承重挂钩</code></td></tr><tr><td>A07</td><td>查桌面接口和公司已有备件；规格对齐后再比</td><td>P3 <code>共享工位 USB-C 转 HDMI 显示器转接线</code>（接口仅为试搜假设）</td></tr><tr><td>A08</td><td>固定清理顺序或用已有抹布、干纸检查，不必配商品</td><td><code>餐桌 办公 清理桌面 干湿分区 流程</code></td></tr><tr><td>A09</td><td>工单、分支、下一步按同一模板留档</td><td><code>开发任务 隔夜续做 工单分支 上下文模板</code></td></tr><tr><td>A10</td><td>补统一样例编号、测试记录模板，保留访问权限</td><td><code>开发工单 复现记录 测试输入样例版本 模板</code></td></tr><tr><td>A11</td><td>用团队已有端口检查和停止流程，不新增工具采购</td><td><code>本机 测试端口 占用 进程检查 项目文档</code></td></tr><tr><td>A12</td><td>先用纸卡或家庭约定；确认临时会仍被打断才比翻牌</td><td><code>居家会议 门外 可翻转 勿扰提示牌</code></td></tr><tr><td>A13</td><td>用会议软件原生按窗口共享与预览</td><td><code>视频会议 指定窗口共享 共享预览 设置</code></td></tr><tr><td>A14</td><td>用已有点餐信息或事先约定备选餐档</td><td><code>办公室午餐 排队 等候 预点餐 自提</code>（仅在附近有服务时）</td></tr><tr><td>A15</td><td>先试记号笔或现用标签，再比低温可读可移除标签</td><td>P4 <code>公用冰箱 饭盒 可移除 耐冷凝 标签</code></td></tr><tr><td>A16</td><td>对照冲洗沥干、现用盒检漏或独立外袋</td><td>P5 <code>通勤饭盒 防漏外袋 可水洗</code>（先排除盒体损坏）</td></tr><tr><td>A17</td><td>优先换现有矮瓶、调整接水角度或改取水点</td><td><code>饮水机 低出水口 矮款刻度水瓶</code>（先量尺寸）</td></tr><tr><td>A18</td><td>先用手机定时并确认提示可达</td><td><code>手机 厨房定时 加热结束 提醒</code></td></tr><tr><td>A19</td><td>在工单写最终决议与原始指针；不采购协作软件</td><td><code>代码评审 决议 跟进责任人 工单模板</code></td></tr><tr><td>A20</td><td>统一楼层＋区域＋桌号格式，或发内部桌位图链接</td><td><code>共享办公 楼层区域 工位编号 定位消息模板</code></td></tr><tr><td>A21</td><td>版本匹配的项目文档与可回查笔记，先改善检索</td><td><code>技术文档 按版本查找 项目说明 检索笔记</code></td></tr><tr><td>A22</td><td>授权工单写构建号、日志指针、已尝试和下一步</td><td><code>构建失败异步交接 构建号 日志链接 模板</code></td></tr><tr><td>A23</td><td>先试桌面归位标记和离席检查单</td><td><code>共享工位 公用转接件 归位标签</code></td></tr><tr><td>A24</td><td>独立闹钟或日历保留时间，先区别于普通通知</td><td><code>接送出发 专注模式 独立提醒 设置</code></td></tr><tr><td>A25</td><td>按车灯说明使用原配充电方式；先改固定检查点</td><td><code>骑行车灯 电量指示 原配充电 说明书</code></td></tr><tr><td>A26</td><td>用已有周转盒集中收拾，先验证不用购置</td><td><code>共用餐桌 笔记本办公设备 可提周转收纳盒</code></td></tr><tr><td>A27</td><td>优先用系统专注模式和紧急白名单，不卖屏蔽器</td><td><code>下班休息 专注模式 工作群静音 紧急联系人白名单</code></td></tr><tr><td>A28</td><td>让日历只引用一条正式更新通知，核完再规划路线</td><td><code>日历地点变更 会前地址确认 官方通知 同步</code></td></tr></tbody></table></div>
+</section>
+<section id="step-5"><div class="sh"><h2>5｜双层验证与证据台账</h2></div>
+<div class="tw"><table><thead><tr><th scope="col">证据层</th><th scope="col">本次状态</th><th scope="col">不能据此推出</th></tr></thead><tbody><tr><td>模拟</td><td>A01–A28 已形成可核查假设</td><td>不能代替观察、访谈或市场验证</td></tr><tr><td>行为证据</td><td>未提供、未调查，待回填</td><td>不能说有多少人、多久遇到一次或愿意付多少钱</td></tr><tr><td>供货端商品存在</td><td>P1–P5 的同规格链接、规格、报价、MOQ 与可供状态均待回填</td><td>不能把检索串、商品名或单个标题当成存在及可交付的证明</td></tr><tr><td>交易 / 目标市场</td><td>站点和地区未给，同站同规格结果、评价、销量口径、去重卖家及证据日期均待回填</td><td>不能把出现在货源端、评价数量或不同窗口的口径当成已成交需求</td></tr></tbody></table></div>
+<p class="tx">没有可比数据，<strong>不打 0–12 分、不落格、不把待回填写成 0</strong>。若后续平台定义或计分边界冲突，先待校准再评估。</p>
+</section>
+<section id="step-6"><div class="sh"><h2>6｜四维快筛与三梯队</h2></div>
+<p class="tx">下表是待核依据，不是通过结论。每项未知均不是绿灯；价格也不能从产品形态推定。</p>
+<div class="tw"><table><thead><tr><th scope="col">候选</th><th scope="col">体积重 / 运费</th><th scope="col">客单</th><th scope="col">合规</th><th scope="col">季节性</th><th scope="col">本次状态</th></tr></thead><tbody><tr><td>P1 干湿分离袋</td><td>量实包尺寸与毛重，按待定线路算体积重和实付运费</td><td>待同容量、同材质成交口径</td><td>待查材料与防水宣称依据、目标站标识</td><td>待查雨季和非雨季，骑行换装不能外推</td><td>暂缓：缺行为和同规格数据</td></tr><tr><td>P2 可洗伞套</td><td>量干燥包装，不把湿用品使用重量当物流重量</td><td>待同长度与配件口径</td><td>待核吸水、防漏与可洗宣称</td><td>降雨可能是触发，不等于按季有销量</td><td>暂缓：先查现有伞架是否足够</td></tr><tr><td>P3 转接线</td><td>量线长及包装，核目标地配送成本</td><td>待同接口、分辨率和规格口径</td><td>接口、电气标识、兼容声明均待核</td><td>待同站跨期对照</td><td>暂缓：先证实端口及缺件，不能只因是电子件就判避开</td></tr><tr><td>P4 冰箱标签</td><td>核包装重量、最小计费与最小成套单位</td><td>待同片数、耐温和材质口径</td><td>仅按盒外使用对照；耐低温、胶黏声明待核</td><td>待同站跨期对照</td><td>暂缓：普通标签可能已够用</td></tr><tr><td>P5 饭盒外袋</td><td>核实包体积、重量和运费</td><td>待同尺寸与材料口径</td><td>预定为非直接食品接触；标示与防漏宣称待核</td><td>待同站跨期对照</td><td>暂缓：优先排除饭盒故障及可免费补救</td></tr></tbody></table></div>
+<p class="tx"><strong>正式优先 / 差异化 / 避开：均不落位。</strong> 可在有权限的离线样品对照中先试 P2、P4，因为可直接与伞架和普通标记比较，不是销售优先级。本次不要求整店，不画已验证货架。</p>
+</section>
+<section id="step-7"><div class="sh"><h2>7｜条件式测款与回填</h2></div>
+<p class="tx">1. <strong>先补行为、再对照样品。</strong> 同一触发条件下记录现用办法与单一替代办法，核 A04 的滴水、A15 的识别等可观察结果，同时记录新增操作和维护负担，不用好感替代结果。现用办法达标且替代无额外收益，停止该候选；任何安全、权限或合规缺口立即停止。</p>
+<p class="tx">2. <strong>商业小测仅在前置通过后讨论。</strong> 需明确目标站点、规格和可供性、合规与物流、同口径市场证据，以及获批预算；事先锁定小批量、预算上限（样品、运费、上架与退货等全成本）和停损线。没有这些输入时不设首批量、销量目标或费率。观察窗口待定为覆盖目标使用触发和平台退换反馈的一个完整周期，季节明显的候选需另核非季节窗口。记录曝光口径、转化、实际贡献和退货/差评原因；预算触顶、合规存疑、实际贡献低于事先约定底线、或目标问题反复未解决时停止，不自动追加。</p>
+<h3>末尾｜人工执行单（只列计划，本次不执行）</h3>
+<div class="tw"><table><thead><tr><th scope="col">编号</th><th scope="col">去哪里 / 复制搜什么</th><th scope="col">取样口径与记录字段</th><th scope="col">回填</th></tr></thead><tbody><tr><td>H01</td><td>经同意的真实对应场景；访谈提示可复制：<code>上次在类似条件下怎么做？能否演示结果和例外？</code></td><td>先按甲、乙、丙分条件覆盖触发与不触发；同一次失误不拆开计数，记日期、角色、条件、实际办法、结果与反例；未获得同意不采</td><td>A01–A28 对应证据栏升为行为证据、反证或仍待填</td></tr><tr><td>H02</td><td>获授权后到具体国内供货端（如指定供货平台）；逐个复制第 4 节 P1–P5 检索串</td><td>每词先记录同一时间截面的固定结果范围，按实际供应商去重，排除不同规格和样品价混算；记日期、链接、供应商、规格、有效报价及币种、MOQ、包装尺寸与毛重、交期和资料</td><td>第 5 节供货端；P1→A02、P2→A04、P3→A07、P4→A15、P5→A16</td></tr><tr><td>H03</td><td>确认目标国家/地区和站点后，到同一站点，用 P1–P5 对应检索串转换成目标语；原串与译串并存</td><td>预先锁定采样范围、排序、日期与地区；同规格结果去重卖家，记链接、币种、价格、评价主题与日期、公开销量定义和覆盖窗口；无公开字段记待回填</td><td>第 5 节市场证据及第 6 节客单/季节性；不拿评价数量替销量</td></tr><tr><td>H04</td><td>授权后查该站卖家中心与实际承运商官方规则；复制 <code>候选规格＋商品政策＋包装标签</code>、<code>发货地＋目标地区＋体积重计费</code></td><td>仅用目标线路和有效政策日期，记体积重公式、费用组成、合规文件要求及实际文件状态；P3 加核接口规格和当地规则</td><td>第 6 节运费、合规两列；任一硬门槛未知就保留暂缓</td></tr><tr><td>H05</td><td>有样品权限后，在相应使用地点对照；复制记录标题 <code>现用办法 vs 候选｜同触发条件｜目标是否达成</code></td><td>优先做 P2 / A04、P4 / A15；同人同触发分别记录目标是否达成、额外步骤、清洗/维护、反例和样品规格。证据不足则不进商业测款</td><td>回填原动作结果、P 候选及第 7 节停止/继续决策</td></tr></tbody></table></div>
+</section></main></body></html>
